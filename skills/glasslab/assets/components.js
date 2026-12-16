@@ -33,7 +33,7 @@ function component(key){
   case 'msg':tag='button';inner=`<span>Partant pour une balade ?</span><small>14:35 ${I('check-check',16)}</small>`;break
   case 'crumb':inner=['Atelier','Projets','Verre'].map((l,i)=>`<button class="${i===2?'pick':''}">${l}</button>`).join(I('chevron-right',16));break
   case 'send':tag='button';inner=`${I('cloud-upload',25)}<span>Importer</span>`;break
-  case 'calendar':inner=`<div class="row">${btn('chevron-left','Semaine précédente',18)}<b></b>${btn('chevron-right','Semaine suivante',18)}</div><div class="row">${[...'LMMJVSD'].map(v=>`<button><small>${v}</small><b></b></button>`).join('')}</div>`;break
+  case 'calendar':inner=`<div class="row">${btn('chevron-left','Semaine précédente',18)}<b aria-live="polite"></b>${btn('chevron-right','Semaine suivante',18)}</div><div class="row days">${[...'LMMJVSD'].map(v=>`<button><small>${v}</small><b></b></button>`).join('')}</div>`;break
   case 'check':tag='label';inner=`<input type="checkbox" checked><span>Rester connecté</span>`;break
   case 'number':inner=`<label><span>Code de vérification</span><input inputmode="numeric" placeholder="····" maxlength="4" aria-label="Quatre chiffres" autocomplete="off"></label>`;break
   case 'alert':inner=`<b>Quitter la session ?</b><div class="row"><button>Annuler</button><button>Quitter</button></div>`;break
@@ -147,7 +147,7 @@ function actions(root,key,n){
    }
    slide(all[i])
   }
-  all.forEach((b,j)=>{b.classList.toggle('pick',j===i);b.setAttribute('aria-pressed',j===i)})}
+  all.forEach((b,j)=>{if(key==='calendar'&&j<2)return;b.classList.toggle('pick',j===i);b.setAttribute('aria-pressed',j===i)})}
  if(key==='fab')all[0].setAttribute('aria-expanded','false')
  if(key==='music')$('.art',n).insertAdjacentHTML('beforeend','<em class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></em>')
  if(key==='music')field.insertAdjacentHTML('beforebegin','<div class="tracktime"><small>0:44</small><small>2:00</small></div>')
@@ -159,15 +159,32 @@ function actions(root,key,n){
  }
  if(field?.type==='range')field.oninput=updateRange
  const today=new Date()
+ let selectedDay=(today.getDay()+6)%7
  const calendar=()=>{
   const base=new Date(today.getFullYear(),today.getMonth(),today.getDate()-(today.getDay()+6)%7+step,12)
   all.slice(2).forEach((el,j)=>{
    const d=new Date(base);d.setDate(d.getDate()+j)
    $('b',el).textContent=d.getDate();el.setAttribute('aria-label',d.toLocaleDateString('fr-FR',{dateStyle:'full'}))
-   if(j===3)bold.textContent=d.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})
+   if(j===selectedDay){
+    const title=d.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})
+    if(bold.textContent!==title)bold.textContent=title
+   }
   })
  }
- if(key==='calendar'){calendar();all[2+(today.getDay()+6)%7].classList.add('pick')}
+ if(key==='calendar'){
+  calendar();all[2+selectedDay].classList.add('pick')
+  n.onkeydown=e=>{
+   const index=all.indexOf(e.target)-2
+   if(index<0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+   const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7,Home:-index,End:6-index}[e.key]
+   if(delta===undefined)return
+   e.preventDefault();e.stopPropagation()
+   const target=index+delta
+   step+=7*Math.floor(target/7)
+   const button=all[2+(target+7)%7]
+   button.focus({preventScroll:true});button.click()
+  }
+ }
  if(['nav','filter','tabs','pages','quick','calendar','crumb','color','score','profile','dock'].includes(key)){
   all.forEach((b,j)=>{if(key!=='calendar'||j>=2)b.setAttribute('aria-pressed',key==='color'?j===2:key==='score'?j===3:b.classList.contains('pick'))})
  }
@@ -316,11 +333,9 @@ function actions(root,key,n){
   }
   if(key==='color')all.forEach((el,j)=>{el.innerHTML=i===j?I('check',20):'';el.setAttribute('aria-pressed',i===j)})
   if(key==='calendar'){
-   if(i>1)point(i)
-   else{
-    step+=i===0?-7:7
-    calendar()
-   }
+   if(i>1){selectedDay=i-2;point(i)}
+   else step+=i===0?-7:7
+   calendar()
   }
   if(key==='fab'){
    const expanded=all[0].getAttribute('aria-expanded')!=='true'

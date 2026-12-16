@@ -206,7 +206,7 @@ function gestures(key,n,all,field) {
     break
    }
    case 'calendar':
-    if(i===0||i===1)many('.row:last-child b').forEach((d,j)=>glide(d,i===0?-9:9,0,27*(i===0?6-j:j)))
+    if(i===0||i===1)many('.days b').forEach((d,j)=>glide(d,i===0?-9:9,0,27*(i===0?6-j:j)))
     else if(i>1)sweep($('b',button))
     break
    case 'alert':if(i>=0)sweep(one('b'),i===0);break

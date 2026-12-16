@@ -124,8 +124,8 @@
 .d-msg small{display:flex;align-items:center;gap:6px;font-size:12px}
 .d-calendar{padding:13px;flex-direction:column;border-radius:25px;gap:8px}
 .d-calendar .row{gap:2px}
-.d-calendar .row:last-child button{border-radius:14px;flex-direction:column;width:35px;gap:8px;padding:9px 0}
-.d-calendar button small{font-size:11px}
+.d-calendar .days button{border-radius:14px;flex-direction:column;width:35px;gap:8px;padding:9px 0}
+.d-calendar button small{font-size:13px}
 .d-number {padding:20px 22px}
 .d-number label{flex-direction:column;gap:10px;font-size:14px}
 .sample .d-number input:not([type]){flex:auto;width:159px;height:53px;padding:6px 0 6px 12px;background:#0002;border-radius:14px;font-size:25px;text-align:center;letter-spacing:14px}
@@ -228,7 +228,7 @@
 .gl.painted.d-bank small{font-size:12px}
 .gl.painted.d-task label:has(:checked){opacity:.9}
 .gl.painted.d-clock small{font-size:15px}
-.gl.painted.d-calendar button small{font-size:13px}
+.d-calendar .row:first-child b{white-space:nowrap}
 .gl.painted.d-progress small{font-size:14px}
 .d-alert button:last-child{background-color:#fff!important;color:#141420!important;text-shadow:none!important}
 .stage :where(input,button,select){-webkit-tap-highlight-color:transparent}
@@ -328,8 +328,8 @@
 .sample .d-send,.sample .d-hold{min-width:190px}
 .sample .d-calendar{padding:9px 13px 14px;gap:5px}
 .d-calendar .row:first-child button{width:38px;height:36px}
-.d-calendar .row:last-child button{width:37px;gap:6px}
-.d-calendar .row:last-child button b{font-size:17px}
+.d-calendar .days button{width:37px;height:60px;gap:6px}
+.d-calendar .days button b{font-size:17px}
 .sample .d-check input,.sample .d-radio input{width:23px;height:23px}
 .sample .d-number{padding:19px 23px}
 .sample .d-number input:not([type]),.sample .d-number input::placeholder{letter-spacing:13px;font-size:26px}
