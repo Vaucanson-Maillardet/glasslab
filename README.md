@@ -1,0 +1,50 @@
+# GlassLab
+
+48 interactive controls · 30 glass materials · 11 backgrounds · one offline HTML file.
+
+[Download the gallery](https://github.com/Vaucanson-Maillardet/glasslab/releases/latest/download/GlassLab-Liquid.html) · [Download the skill](https://github.com/Vaucanson-Maillardet/glasslab/releases/latest/download/glasslab.zip) · [Skill instructions](skills/glasslab/SKILL.md)
+
+![GlassLab with a refractive button, navigation bar, audio player and weather card](preview.png)
+
+## Ouvrir la galerie
+
+Téléchargez **GlassLab-Liquid.html** et ouvrez-le dans votre navigateur. Vous pouvez aussi ouvrir `index.html` dans une copie du dépôt. La galerie fonctionne hors ligne. Les exemples sont en français.
+
+- Cliquez sur une commande pour l’essayer. Cliquez sur son titre pour la déplacer, régler sa matière et exporter son HTML ou copier son CSS.
+- Dans **Fonds**, choisissez **Mire** puis faites varier la réfraction. Comparez les matières dans l’onglet **Effets**.
+- La carte bancaire, le plan, les formulaires et les messages utilisent des données fictives. Le lecteur synthétise ses sons localement. Les favoris et les fonds importés restent dans le stockage du navigateur. Un export HTML contient le fond choisi.
+
+## Install the agent skill
+
+With Node.js and the skills CLI, run
+
+```sh
+npx skills add Vaucanson-Maillardet/glasslab --skill glasslab
+```
+
+For manual installation, extract the skill archive and put the `glasslab` directory into `~/.codex/skills/` for Codex or `~/.claude/skills/` for Claude Code. The file `SKILL.md` should be directly inside the `glasslab` directory. Start a new session and try
+
+> Use $glasslab to create a responsive Liquid Glass navigation bar on a sunset background. Export a standalone HTML file and check it on mobile.
+
+## Build locally
+
+Use Node.js 18+ from the repository root. No npm dependencies are required for the generator. Choose a new output filename.
+
+```sh
+node skills/glasslab/scripts/build.mjs list
+node skills/glasslab/scripts/build.mjs gallery my-gallery.html
+node skills/glasslab/scripts/build.mjs component my-card.html bank
+node skills/glasslab/scripts/build.mjs component my-map.html pin smoke 10 66
+```
+
+The final three arguments select the material, background index and transparency percentage. Omit them to use the item's default appearance.
+
+## Rendering
+
+HTML and SVG keep text and icons sharp. A WebGL 2 shader bends the stage image and tracks pointer pressure and position. CSS provides a simpler fallback. The renderer samples a known background and cannot read arbitrary DOM content behind the page. The gallery uses precomputed resting lenses for the default grid, then renders interactive changes on demand.
+
+The source is in [skills/glasslab/assets](skills/glasslab/assets). The generated gallery is `index.html`. The original background drawings are in [tools](tools). After editing a default material or control geometry, refresh the corresponding resting lenses. The HTML export includes the interactive renderer. The CSS copy provides surface styling.
+
+## Credits and license
+
+[MIT](LICENSE) for GlassLab. Inter and Lucide retain their [respective licenses](skills/glasslab/assets/credits.txt). The gallery’s **Sources** tab lists the design and optical references. This is an independent web experiment.

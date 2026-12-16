@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlassLab · Liquid Glass</title>
+<meta name="description" content="Une collection interactive de matériaux de verre à essayer sur 48 composants d’interface.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131319'/%3E%3Cpath fill='%2399bbff' d='M2 12 L16 4 30 12 16 20Z'/%3E%3Cpath fill='%23c9aaff' fill-opacity='.78' d='M2 20 L16 12 30 20 16 28Z'/%3E%3C/svg%3E">
+<style>/*MAINSTYLE*/</style>
+<style id="font">/*FONTSTYLE*/</style>
+<style id="parts">/*PARTSTYLE*/</style>
+</head>
+<body>
+<header><div class="wrap top">
+<button id="brand" aria-label="GlassLab, revenir à la galerie">
+<svg viewBox="0 0 44 44" width="40" height="40" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="lg" x1="0" x2="1" y1=".15" y2=".88">
+<stop stop-color="#f8ffff"/><stop offset=".23" stop-color="#9de1ff"/><stop offset=".53" stop-color="#819aff"/><stop offset=".81" stop-color="#c5a4ff"/><stop offset="1" stop-color="#ffe4fd"/>
+</linearGradient>
+<linearGradient id="gl" x1=".8" x2=".28" y1="0" y2="1">
+<stop stop-color="white"/><stop offset=".58" stop-color="#aacbff" stop-opacity=".64"/><stop offset="1" stop-color="#e1cfff" stop-opacity=".34"/>
+</linearGradient>
+<path id="pane" d="M4 13Q1 11 4 9.5L19 2Q22 0.6 25 2L40 9.5Q43 11 40 13L25 21Q22 22.5 19 21Z" stroke-linejoin="round" stroke-width="1.25"/>
+</defs>
+<use href="#pane" y="19" fill="url(#lg)" fill-opacity=".72" stroke="url(#lg)"/>
+<use href="#pane" y="10" fill="url(#lg)" fill-opacity=".83" stroke="url(#gl)"/>
+<use href="#pane" y="1" fill="url(#gl)" stroke="url(#lg)"/>
+</svg>GlassLab</button>
+<nav id="tabs" aria-label="Espace">
+<button data-go="grid" class="selected"><i data-i="layout-grid"></i>Galerie</button>
+<button data-go="likes"><i data-i="heart"></i>Favoris<span id="qty"></span></button>
+<button data-go="refs"><i data-i="book-open"></i>Sources</button>
+</nav>
+<div class="tools"><label id="searchBox"><i data-i="search"></i><input id="query" type="text" spellcheck="false" autocorrect="off" autocapitalize="off" aria-label="Rechercher dans la collection" placeholder="Rechercher…" autocomplete="off"></label><button class="icon" id="theme" title="Thème clair" aria-label="Thème clair"><i data-i="sun"></i></button></div>
+</div></header>
+<main class="wrap">
+<div class="heading">
+<div><h1 id="pageTitle">Glassmorphism</h1><p id="subtitle"></p></div>
+<div class="heading-actions"><div class="segment" id="mode" role="group" aria-label="Comparer par">
+<button class="selected" data-mode="item"><i data-i="blocks"></i>Composants</button>
+<button data-mode="effect"><i data-i="blend"></i>Effets</button>
+</div>
+</div>
+</div><div id="livePanel"><div id="sliders"></div><div id="liveBtns"><button id="transparent" title="Enlever la teinte et le flou" class="chip"><i data-i="droplets"></i>Verre clair</button><button class="icon" id="auto" title="Rétablir les matières" aria-label="Rétablir les matières"><i data-i="rotate-ccw"></i></button></div></div><div id="bar">
+<div id="cats" aria-label="Catégorie" role="group"></div>
+<div class="actions">
+<button class="chip deco" id="back" aria-expanded="false" aria-controls="scenes"></button>
+<button class="chip deco" id="tune" aria-expanded="false" aria-controls="settings"><i data-i="sliders-horizontal"></i>Réglages</button>
+</div>
+<aside id="scenes" hidden></aside><aside id="settings" hidden></aside>
+</div>
+<div id="active" hidden></div>
+<section id="gallery" aria-label="Collection"></section>
+<div id="references" hidden></div>
+</main>
+<footer class="wrap"><span>GlassLab</span><button id="up">Retour en haut <i data-i="arrow-up"></i></button></footer>
+<dialog id="detail" aria-labelledby="modalName"></dialog>
+<div id="status" role="status"></div>
+<script>
+'use strict';
+/*DEFINITIONS*/
+/*CODE*/
+</script>
+</body></html>

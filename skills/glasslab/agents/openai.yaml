@@ -1,0 +1,4 @@
+interface:
+  display_name: "GlassLab"
+  short_description: "Build interactive Liquid Glass components for the web"
+  default_prompt: "Use $glasslab to create a responsive Liquid Glass navigation bar with an offline preview."

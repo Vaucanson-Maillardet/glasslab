@@ -1,0 +1,781 @@
+{
+  "groups": [
+    "Tous",
+    "Boutons",
+    "Navigation",
+    "Contrôles",
+    "Cartes",
+    "Champs",
+    "Widgets",
+    "Alertes"
+  ],
+  "kinds": [
+    "Tous",
+    "Translucides",
+    "Optiques",
+    "Textures",
+    "Teintés",
+    "Interactifs"
+  ],
+  "scenes": [
+    "Cobalt",
+    "Crépuscule",
+    "Émeraude",
+    "Orchidée",
+    "Lagon",
+    "Braise",
+    "Montagne",
+    "Pivoine",
+    "Dunes",
+    "Mire",
+    "Les Quais"
+  ],
+  "effects": [
+    [
+      "liquid",
+      "Liquid Glass",
+      1,
+      3,
+      10,
+      22,
+      93,
+      "#e1f3ff",
+      134,
+      "La lumière accroche le bord bombé et dévie les lignes du fond."
+    ],
+    [
+      "frost",
+      "Verre dépoli",
+      1,
+      11,
+      13,
+      22,
+      46,
+      "#fffaff",
+      125,
+      "Un flou diffus fond les détails en larges plages de couleur."
+    ],
+    [
+      "smoke",
+      "Verre fumé",
+      1,
+      9,
+      34,
+      24,
+      48,
+      "#0c111b",
+      86,
+      "La couche sombre tamise les hautes lumières derrière le texte."
+    ],
+    [
+      "clear",
+      "Cristal",
+      1,
+      0,
+      1,
+      39,
+      100,
+      "#ffffff",
+      103,
+      "Une surface presque invisible délimitée par un filet de lumière."
+    ],
+    [
+      "milk",
+      "Opaline",
+      1,
+      23,
+      45,
+      14,
+      65,
+      "#fbfcff",
+      80,
+      "Une matière laiteuse aux contours doux qui laisse passer la couleur."
+    ],
+    [
+      "ice",
+      "Glace polie",
+      1,
+      6,
+      25,
+      20,
+      89,
+      "#a4deff",
+      90,
+      "Un léger voile froid et des arêtes nettes aux reflets bleutés."
+    ],
+    [
+      "lens",
+      "Loupe",
+      2,
+      0,
+      8,
+      41,
+      76,
+      "#ffffff",
+      111,
+      "Le centre agrandit le motif et la courbure se resserre au bord."
+    ],
+    [
+      "hollow",
+      "Lentille concave",
+      2,
+      0,
+      9,
+      45,
+      66,
+      "#c4ddff",
+      105,
+      "La surface creuse réduit le motif et inverse le relief de la bordure."
+    ],
+    [
+      "prism",
+      "Dispersion",
+      2,
+      1,
+      9,
+      34,
+      100,
+      "#e7eaff",
+      121,
+      "Les canaux rouge et bleu se décalent en sens opposés sur les arêtes."
+    ],
+    [
+      "bevel",
+      "Biseau double",
+      2,
+      3,
+      12,
+      38,
+      93,
+      "#e6eeff",
+      119,
+      "Deux zones de courbure alternent comme sur un cristal taillé."
+    ],
+    [
+      "fluid",
+      "Ondes liquides",
+      2,
+      1,
+      12,
+      35,
+      75,
+      "#cdedff",
+      116,
+      "Des vagues croisées font onduler les détails sous la surface."
+    ],
+    [
+      "facet",
+      "Facettes",
+      2,
+      2,
+      12,
+      35,
+      84,
+      "#e5e3ff",
+      126,
+      "Des prismes triangulaires découpent et décalent le motif."
+    ],
+    [
+      "flute",
+      "Verre strié",
+      3,
+      2,
+      12,
+      40,
+      81,
+      "#eff8ff",
+      108,
+      "Des cannelures verticales réfractent le fond à intervalles réguliers."
+    ],
+    [
+      "ripple",
+      "Verre cathédrale",
+      3,
+      1,
+      11,
+      45,
+      76,
+      "#ecfbff",
+      110,
+      "Une succession de bourrelets horizontaux allonge les reflets."
+    ],
+    [
+      "grain",
+      "Verre sablé",
+      3,
+      12,
+      18,
+      14,
+      51,
+      "#eeeeff",
+      104,
+      "Des grains fins brisent les aplats du flou."
+    ],
+    [
+      "hammer",
+      "Verre martelé",
+      3,
+      1,
+      18,
+      31,
+      69,
+      "#d7efe5",
+      109,
+      "De petites irrégularités dispersent les rayons dans toutes les directions."
+    ],
+    [
+      "grid",
+      "Verre quadrillé",
+      3,
+      3,
+      13,
+      34,
+      54,
+      "#ffffff",
+      108,
+      "Deux séries de stries croisées forment des carreaux convexes."
+    ],
+    [
+      "mesh",
+      "Trame fine",
+      3,
+      9,
+      19,
+      14,
+      60,
+      "#9998b9",
+      79,
+      "Une maille diagonale très fine reste visible sur le dépoli."
+    ],
+    [
+      "aurora",
+      "Iridescence",
+      4,
+      8,
+      16,
+      18,
+      95,
+      "#a997fd",
+      130,
+      "Des reflets nacrés passent du cyan au rose selon l’angle de la lumière."
+    ],
+    [
+      "amber",
+      "Ambre",
+      4,
+      7,
+      32,
+      20,
+      91,
+      "#ff9b20",
+      145,
+      "Une teinte dorée et un reflet chaud rappellent la résine."
+    ],
+    [
+      "jade",
+      "Jade",
+      4,
+      13,
+      37,
+      14,
+      62,
+      "#00876b",
+      123,
+      "Un vert profond filtre la lumière sur un fond diffus."
+    ],
+    [
+      "rose",
+      "Quartz rose",
+      4,
+      10,
+      33,
+      14,
+      83,
+      "#ff83aa",
+      115,
+      "Du rose traverse la matière et se renforce sur ses arêtes."
+    ],
+    [
+      "ink",
+      "Obsidienne",
+      4,
+      6,
+      68,
+      19,
+      80,
+      "#090822",
+      68,
+      "Une surface sombre et brillante conserve un mince reflet argenté."
+    ],
+    [
+      "silver",
+      "Miroir",
+      4,
+      5,
+      18,
+      14,
+      93,
+      "#bfcdde",
+      23,
+      "Un reflet métallique traverse un fond presque désaturé."
+    ],
+    [
+      "spot",
+      "Halo tactile",
+      5,
+      2,
+      10,
+      27,
+      68,
+      "#bcd5ff",
+      120,
+      "Déplace le pointeur ou le doigt pour guider le halo lumineux."
+    ],
+    [
+      "gleam",
+      "Reflet mobile",
+      5,
+      5,
+      12,
+      18,
+      95,
+      "#ffffff",
+      114,
+      "Un faisceau oblique suit le déplacement horizontal."
+    ],
+    [
+      "tilt",
+      "Reflet oblique",
+      5,
+      8,
+      17,
+      14,
+      81,
+      "#eaf3ff",
+      122,
+      "Seule l’orientation du reflet suit le pointeur."
+    ],
+    [
+      "jelly",
+      "Verre satiné",
+      5,
+      5,
+      9,
+      20,
+      95,
+      "#fbfbff",
+      134,
+      "Un liseré mat adoucit la lumière sur le haut du verre."
+    ],
+    [
+      "neon",
+      "Lueur néon",
+      5,
+      8,
+      17,
+      14,
+      85,
+      "#8730ff",
+      120,
+      "Le bord s’illumine et change de couleur au passage du pointeur."
+    ],
+    [
+      "holo",
+      "Holographique",
+      5,
+      3,
+      18,
+      25,
+      99,
+      "#5870fa",
+      120,
+      "Le spectre coloré glisse sur une trame très fine avec le mouvement."
+    ]
+  ],
+  "items": [
+    [
+      "add",
+      "Bouton d’action",
+      1,
+      0,
+      0,
+      "cta action ajouter button"
+    ],
+    [
+      "nav",
+      "Barre de navigation",
+      2,
+      1,
+      1,
+      "dock tab bar menu onglets"
+    ],
+    [
+      "music",
+      "Lecteur audio",
+      6,
+      2,
+      2,
+      "player musique son chanson"
+    ],
+    [
+      "switch",
+      "Interrupteur",
+      3,
+      27,
+      3,
+      "toggle switch on off bouton"
+    ],
+    [
+      "weather",
+      "Carte météo",
+      4,
+      5,
+      6,
+      "température widget soleil"
+    ],
+    [
+      "find",
+      "Barre de recherche",
+      5,
+      24,
+      5,
+      "search champ loupe"
+    ],
+    [
+      "sound",
+      "Curseur de volume",
+      3,
+      6,
+      0,
+      "slider son range"
+    ],
+    [
+      "bank",
+      "Carte bancaire",
+      4,
+      18,
+      3,
+      "crédit paiement cb"
+    ],
+    [
+      "dock",
+      "Dock flottant",
+      2,
+      3,
+      4,
+      "icônes applications"
+    ],
+    [
+      "notif",
+      "Notification",
+      7,
+      4,
+      8,
+      "message alerte toast"
+    ],
+    [
+      "star",
+      "Bouton favori",
+      1,
+      23,
+      5,
+      "étoile like favoris"
+    ],
+    [
+      "tabs",
+      "Sélecteur de période",
+      2,
+      9,
+      0,
+      "onglets segments tabs date"
+    ],
+    [
+      "clock",
+      "Horloge",
+      6,
+      7,
+      2,
+      "heure date widget"
+    ],
+    [
+      "menu",
+      "Menu contextuel",
+      2,
+      14,
+      3,
+      "dropdown actions options"
+    ],
+    [
+      "pass",
+      "Mot de passe",
+      5,
+      22,
+      1,
+      "password formulaire"
+    ],
+    [
+      "profile",
+      "Carte de profil",
+      4,
+      25,
+      6,
+      "avatar abonner profil"
+    ],
+    [
+      "score",
+      "Évaluation",
+      3,
+      19,
+      8,
+      "notation étoiles rating"
+    ],
+    [
+      "info",
+      "Infobulle",
+      7,
+      1,
+      1,
+      "aide tooltip"
+    ],
+    [
+      "quick",
+      "Actions rapides",
+      1,
+      26,
+      4,
+      "photo icônes groupe"
+    ],
+    [
+      "counter",
+      "Compteur",
+      3,
+      0,
+      5,
+      "stepper quantité"
+    ],
+    [
+      "mail",
+      "Inscription",
+      5,
+      20,
+      2,
+      "email newsletter"
+    ],
+    [
+      "task",
+      "Liste de tâches",
+      4,
+      2,
+      1,
+      "todo checkbox cases"
+    ],
+    [
+      "meter",
+      "Activité",
+      6,
+      28,
+      0,
+      "progress anneau cercle"
+    ],
+    [
+      "msg",
+      "Bulle de discussion",
+      7,
+      21,
+      7,
+      "chat message"
+    ],
+    [
+      "crumb",
+      "Fil d’Ariane",
+      2,
+      17,
+      6,
+      "chemin pages breadcrumb"
+    ],
+    [
+      "send",
+      "Envoi de fichier",
+      1,
+      8,
+      3,
+      "upload import"
+    ],
+    [
+      "calendar",
+      "Calendrier",
+      6,
+      2,
+      2,
+      "date semaine"
+    ],
+    [
+      "check",
+      "Case à cocher",
+      3,
+      10,
+      4,
+      "checkbox"
+    ],
+    [
+      "number",
+      "Code de sécurité",
+      5,
+      2,
+      4,
+      "code pin otp"
+    ],
+    [
+      "alert",
+      "Confirmation",
+      7,
+      2,
+      5,
+      "modal dialogue"
+    ],
+    [
+      "hold",
+      "Appui prolongé",
+      1,
+      24,
+      7,
+      "appuyer maintenir valider hold"
+    ],
+    [
+      "stat",
+      "Statistique",
+      4,
+      29,
+      0,
+      "graphique chiffre chart"
+    ],
+    [
+      "pages",
+      "Pagination",
+      2,
+      15,
+      2,
+      "pages suivant"
+    ],
+    [
+      "timer",
+      "Minuteur",
+      6,
+      3,
+      1,
+      "pause chrono"
+    ],
+    [
+      "select",
+      "Liste déroulante",
+      5,
+      14,
+      6,
+      "select choix menu"
+    ],
+    [
+      "color",
+      "Palette",
+      3,
+      6,
+      7,
+      "couleur color picker"
+    ],
+    [
+      "fab",
+      "Menu déployable",
+      1,
+      27,
+      5,
+      "bouton flottant fab"
+    ],
+    [
+      "progress",
+      "Téléchargement",
+      7,
+      11,
+      4,
+      "progression barre"
+    ],
+    [
+      "ticket",
+      "Billet d’avion",
+      4,
+      2,
+      3,
+      "ticket carte vol"
+    ],
+    [
+      "radio",
+      "Choix unique",
+      3,
+      19,
+      8,
+      "radio option"
+    ],
+    [
+      "filter",
+      "Filtres",
+      2,
+      20,
+      2,
+      "tags chips"
+    ],
+    [
+      "calc",
+      "Calculatrice",
+      6,
+      22,
+      7,
+      "nombres calcul"
+    ],
+    [
+      "chat",
+      "Saisie de message",
+      5,
+      0,
+      0,
+      "chat écrire champ"
+    ],
+    [
+      "badge",
+      "Indicateur d’état",
+      7,
+      28,
+      5,
+      "badge statut"
+    ],
+    [
+      "folder",
+      "Dossier",
+      4,
+      5,
+      4,
+      "fichier document folder"
+    ],
+    [
+      "record",
+      "Bouton micro",
+      1,
+      8,
+      1,
+      "voix enregistrement micro"
+    ],
+    [
+      "bright",
+      "Luminosité",
+      3,
+      9,
+      6,
+      "slider lumière"
+    ],
+    [
+      "pin",
+      "Repère de carte",
+      6,
+      2,
+      10,
+      "position lieu localisation"
+    ]
+  ]
+}

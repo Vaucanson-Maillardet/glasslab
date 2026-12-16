@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1600" viewBox="0 0 800 500">
+<defs><pattern id="grid" width="148" height="109" patternUnits="userSpaceOnUse" patternTransform="rotate(11)"><path fill="#24375b" d="M0 0H148V109H0Z"/><path stroke="#43567a" fill="none" stroke-width="4" d="M0 0H148V109H0ZM54 0V109M54 45H148M0 76H54M112 45V109"/><path fill="#30456a" d="M6 6h42v64H6zM61 7h80v31H61zM62 52h45v51H62z"/></pattern></defs>
+<rect width="800" height="500" fill="url(#grid)"/>
+<path fill="#16615b" d="M0 160L115 182L85 318L33 330L0 308ZM600 342L704 365L673 503H540ZM288 0H434L410 90L275 64Z"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-50 47 C110 158 182 54 277 129 S424 253 587 175 S707 39 865 118" stroke="#162b49" stroke-width="68"/><path d="M-50 47 C110 158 182 54 277 129 S424 253 587 175 S707 39 865 118" stroke="#157fb2" stroke-width="55"/><path d="M-50 47 C110 158 182 54 277 129 S424 253 587 175 S707 39 865 118" stroke="#2498c6" stroke-width="44"/>
+<path d="M-25 252L293 310L373 318L553 352L832 264M162 524L236 296L300 -10M393 -40L348 202L535 352L513 503M-10 45L244 94L532 12L807 69M589 515L726 -25M444 518L470 360L660 -20" stroke="#7186ab" stroke-width="9"/>
+<path d="M-40 422 Q270 400 384 276T850 230" stroke="#977f61" stroke-width="13"/><path d="M-40 422 Q270 400 384 276T850 230" stroke="#f4b665" stroke-width="5"/>
+<path d="M105 399L225 377L238 293L372 317L395 262" stroke="#e1efff" stroke-width="12"/><path d="M105 399L225 377L238 293L372 317L395 262" stroke="#378dff" stroke-width="7"/></g>
+<circle cx="105" cy="399" r="26" fill="#508cff66"/><circle cx="105" cy="399" r="12" fill="#348aff" stroke="white" stroke-width="4"/>
+<g fill="#e1e9fa" font-size="16" letter-spacing="3" font-family="sans-serif" font-weight="600"><text x="64" y="215">PARC</text><text x="498" y="93">CENTRE</text><text x="556" y="430">LES QUAIS</text></g></svg>
