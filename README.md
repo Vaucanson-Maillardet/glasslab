@@ -11,6 +11,7 @@
 Téléchargez **GlassLab-Liquid.html** et ouvrez-le dans votre navigateur. Vous pouvez aussi ouvrir `index.html` dans une copie du dépôt. La galerie fonctionne hors ligne. Les exemples sont en français.
 
 - Cliquez sur une commande pour l’essayer. Cliquez sur son titre pour la déplacer, régler sa matière et exporter son HTML ou copier son CSS.
+- Cliquez sur l’horloge pour afficher les secondes. Maintenez l’empreinte pour voir le tracé progresser. Sur le billet, le vol change les détails affichés. Le menu déployable se ferme aussi avec Échap.
 - Dans **Mot de passe**, cliquez sur l’œil. Dans **Bouton favori**, cliquez sur l’étoile pour tester le remplissage animé. Les cœurs enregistrent la combinaison dans les favoris de la galerie.
 - L’icône de haut-parleur à côté de **Verre clair** coupe le son des favoris. Le réglage est mémorisé localement et reste indépendant du lecteur audio. Les transitions respectent la préférence de réduction des animations.
 - Dans **Fonds**, choisissez **Mire** puis faites varier la réfraction. Comparez les matières dans l’onglet **Effets**.
@@ -46,6 +47,12 @@ The final three arguments select the material, background index and transparency
 HTML and SVG keep text and icons sharp. A WebGL 2 shader bends the stage image and tracks pointer pressure and position. CSS provides a simpler fallback. The renderer samples a known background and cannot read arbitrary DOM content behind the page. The gallery uses precomputed resting lenses for the default grid, then renders interactive changes on demand.
 
 The source is in [skills/glasslab/assets](skills/glasslab/assets). The generated gallery is `index.html`. The original background drawings are in [tools](tools). After editing a default material or control geometry, refresh the corresponding resting lenses. The HTML export includes the interactive renderer. The CSS copy provides surface styling.
+
+## Motion checks
+
+Interaction sequences live in [motion.js](skills/glasslab/assets/motion.js) alongside the state handlers in [components.js](skills/glasslab/assets/components.js). The offline builder includes them in both gallery and standalone exports. Continuous indicators stop animating when their card leaves the viewport.
+
+For the optional browser smoke test, install Chrome and run `npm install --no-save playwright-core` followed by `node tools/check-motion.cjs`. It exercises one interaction per component, checks browser errors, and repeats with reduced motion enabled. It does not grade visual quality or frame rate.
 
 ## Credits and license
 

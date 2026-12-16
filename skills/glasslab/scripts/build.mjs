@@ -20,7 +20,7 @@ if (!['gallery','component'].includes(command) || !output?.endsWith('.html') ||
 const font = read('font.css')
 const parts = read('components.css')
 const photos = json('backgrounds')
-const runtime = read('runtime.js').replace("'FRAGMENT_SHADER'",()=>JSON.stringify(read('prism.frag'))) + '\n' + read('components.js')
+const runtime = read('runtime.js').replace("'FRAGMENT_SHADER'",()=>JSON.stringify(read('prism.frag'))) + '\n' + read('motion.js') + '\n' + read('components.js')
 const icons = json('icons')
 const define = data => Object.entries(data).map(([k,v])=>'const '+k+'='+JSON.stringify(v)+';').join('\n')
 const license = read('../LICENSE').replaceAll('*/','* /')

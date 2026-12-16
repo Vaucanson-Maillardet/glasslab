@@ -348,6 +348,8 @@
 .sample .d-color button{width:39px;height:39px}
 .sample .d-color button[aria-pressed=true]{outline:2px solid white;outline-offset:2px}
 .sample .d-fab button{width:52px;height:52px}
+.sample .d-fab button:disabled{opacity:0;pointer-events:none}
+.sample .d-fab.expanded button:first-of-type[aria-expanded=false] svg{rotate:0deg}
 .sample .d-progress{gap:6px;padding:13px 18px 17px}
 .sample .d-progress button{height:36px;width:36px;background:#ffffff24}
 .sample .d-progress small{font-size:13px}
@@ -364,7 +366,7 @@
 .sample .d-badge{min-width:135px}
 .sample .d-badge i{box-shadow:0 0 0 4px #72ffc233!important}
 .sample .d-folder{width:172px;gap:4px}
-.sample .d-record[aria-pressed=true] svg{color:#ff737b}
+.sample .d-record[aria-pressed=true] svg{color:#fff;filter:drop-shadow(0 1px 2px #45001388)!important}
 .stage:has(.d-bright)::before{content:'';position:absolute;inset:0;background:#040818;opacity:var(--dim,.17);pointer-events:none}
 .sample .d-pin{padding:12px 17px 12px 12px;border-radius:22px;text-align:left;gap:11px}
 .d-pin i{display:grid;place-items:center;border-radius:16px;width:44px;height:44px;background:#247dff;color:white}
@@ -414,3 +416,51 @@
 }
 
 .stage .localCue{position:absolute;top:18px;right:18px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #fff4;background:#07152852}
+/* Each accent follows a real state change. */
+.sample .gl .signal-ring{pointer-events:none;position:absolute;inset:0;border-radius:inherit;border:1.5px solid currentColor;z-index:3}
+.sample .d-profile .art,.sample .d-color button,.sample .d-badge i{position:relative}
+.sample .d-clock{width:242px;height:135px;padding:13px 15px 20px;gap:4px;flex-direction:column}
+.sample .d-clock time{height:74px;line-height:74px;font-size:61px}
+.sample .d-clock[aria-pressed=true] time{font-size:45px;letter-spacing:-2px}
+.sample .d-select svg path,.sample .d-nav svg circle{transform-box:fill-box;transform-origin:center}
+.sample .d-folder svg{transform-origin:50% 95%}
+.sample .d-task label:has(:checked){text-decoration:none}
+.sample .d-task label span{position:relative}
+.sample .d-task label span::after{content:'';position:absolute;inset:52% 0 auto;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left}
+.sample .d-task label:has(:checked) span::after{transform:scaleX(1)}
+.sample .d-crumb button{overflow:hidden}
+.sample .d-number span{display:inline-block}
+.sample .gl.d-hold.holding::after{background:none;box-shadow:inset 0 0 0 3px #fff;mask:none}
+.sample .d-profile .art{overflow:visible}
+@media(prefers-reduced-motion:no-preference){
+ .sample .d-task label span::after{transition:transform .32s cubic-bezier(.15,.74,.3,1)}
+ .sample .d-bright>svg{transition:rotate .15s ease-out,opacity .18s ease-out}
+ .sample .d-filter button{transition:background-color .28s,color .22s}
+ .sample .d-fab.expanded button:not(:first-of-type){animation:none}
+}
+@media(prefers-reduced-motion:reduce){.stage .gl *,.stage .gl *::before,.stage .gl *::after{animation:none!important;transition:none!important}}
+.sample .d-music .art{position:relative;overflow:hidden}
+.bars{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:3px;background:#05163066;opacity:0;pointer-events:none}
+.bars i{display:block;width:3px;height:20px;border-radius:4px;background:white;transform-origin:center}
+.running .bars{opacity:1}
+.bars i:nth-child(1){--delay:-190ms}
+.bars i:nth-child(2){--delay:-510ms}
+.bars i:nth-child(3){--delay:-340ms}
+.bars i:nth-child(4){--delay:-70ms}
+.recordLevels{position:absolute;inset:0;opacity:0;border-radius:inherit;color:#fff;pointer-events:none;background:radial-gradient(circle,#a40738b8 24%,#a4073820 56%,transparent 68%);z-index:-1}
+.recordLevels i{position:absolute;top:calc(50% - 34px);left:calc(50% - 1px);width:2px;height:34px;transform-origin:center bottom}
+.recordLevels i::before{content:'';position:absolute;inset:0 0 auto;height:4px;border-radius:2px;background:currentColor;transform-origin:top}
+.d-record[aria-pressed=true] .recordLevels{opacity:1}
+.d-timer b span{display:inline-block}
+.d-timer b{display:flex;align-items:center;gap:1px}
+.sample .d-send{width:195px}
+.sample .d-send.uploading::before{background:linear-gradient(90deg,transparent,#ffffff52,transparent) 50% 50% / 60% 100% no-repeat!important}
+@media(prefers-reduced-motion:no-preference){
+ .sample .d-send.uploading::before{animation:importSweep .65s ease-in-out both}
+ @keyframes importSweep{from{background-position:-150% 50%}to{background-position:250% 50%}}
+ .recordLevels,.bars{transition:opacity .26s}
+ .d-record[aria-pressed=true]:not(.offstage) .recordLevels i::before{animation:signalLevel .57s ease-in-out var(--phase) infinite alternate}
+ @keyframes signalLevel{from{transform:scaleY(.63)}to{transform:scaleY(var(--peak))}}
+ .d-music.running:not(.offstage) .bars i{animation:equalizer .69s ease-in-out var(--delay) infinite alternate}
+ @keyframes equalizer{0%{transform:scaleY(.3)}40%{transform:scaleY(1.16)}74%{transform:scaleY(.54)}100%{transform:scaleY(.89)}}
+}

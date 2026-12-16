@@ -3,7 +3,7 @@ const symbols=[['house','Accueil'],['search','Recherche'],['heart','Favoris'],['
 function component(key){
  const btn=(name,label,sz=22,fill=false,c='')=>`<button class="${c}" aria-label="${label}" title="${label}">${I(name,sz,fill)}</button>`
  const pick=(data,idx=0)=>data.map(([name,label],j)=>btn(name,label,23,j===idx,j===idx?'pick':'')).join('')
- const group=(arr,i=0)=>arr.map((label,j)=>`<button class="${j===i?'pick':''}">${label}</button>`).join('')
+ const group=(arr,i=0)=>arr.map((label,j)=>`<button class="${j===i?'pick':''}"><span>${label}</span></button>`).join('')
  const svg=(n,s=22)=>I(n,s,true)
  let inner='',tag='div',attributes='',outer=''
  switch(key){
@@ -19,7 +19,7 @@ function component(key){
   case 'notif':inner=`<i>${svg('message-circle',22)}</i><div><b>Louise</b><small>On se retrouve à 18 h ?</small></div>${btn('x','Masquer le message',17)}`;break
   case 'star':tag='button';attributes='aria-label="Ajouter aux favoris de la démo" aria-pressed="false"';inner=starMark(39)+'<i class="twinkles" aria-hidden="true"></i>';break
   case 'tabs':inner=group(['Jour','Semaine','Mois'],1);break
-  case 'clock':inner=`<time></time><small></small>`;break
+  case 'clock':tag='button';attributes='aria-pressed="false" title="Afficher les secondes"';inner=`<time></time><small></small>`;break
   case 'menu':inner=[['copy','Dupliquer'],['folder-open','Déplacer'],['share','Partager']].map(([n,t])=>`<button>${I(n,17)}${t}</button>`).join('');break
   case 'pass':inner=`${I('lock-keyhole')}<input aria-label="Exemple de mot de passe" type="password" value="Démonstration" readonly><button aria-label="Afficher le mot de passe" aria-pressed="false" title="Afficher le mot de passe"><svg class="blink" width="25" height="25" viewBox="0 0 28 28" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="lower" d="M3 14Q14 26 25 14"/><path class="upper" d="M3 14Q14 26 25 14"/><circle cx="14" cy="14" r="3.5" stroke="none" fill="currentColor"/><path class="lashes" d="M6 17l-2 2.5m6.8-.5-1 3.2m7.4-3.2 1 3.2M22 17l2 2.5"/></svg></button>`;break
   case 'profile':inner=`<i class="art" style='background-image:${previewPhoto(6)}'></i><div><b>Club Alpin</b><small>Annecy, France</small></div><button>Suivre</button>`;break
@@ -28,31 +28,31 @@ function component(key){
   case 'quick':inner=pick([['wifi','Wi-Fi'],['bluetooth','Bluetooth'],['plane','Mode avion'],['moon','Mode nuit']],0);break
   case 'counter':inner=`${btn('minus','Diminuer')}<b>2</b>${btn('plus','Augmenter')}`;break
   case 'mail':inner=`${I('mail')}<input type="email" placeholder="Adresse e-mail" aria-label="Adresse e-mail" autocomplete="off">${btn('arrow-right','Tester la saisie')}`;break
-  case 'task':inner=`<b>Aujourd’hui</b>${['Préparer le café','Arroser les plantes','Sortir le chien'].map((l,i)=>`<label><input type="checkbox" ${i?'':'checked'}>${l}</label>`).join('')}`;break
+  case 'task':inner=`<b>Aujourd’hui</b>${['Préparer le café','Arroser les plantes','Sortir le chien'].map((l,i)=>`<label><input type="checkbox" ${i?'':'checked'}><span>${l}</span></label>`).join('')}`;break
   case 'meter':tag='button';inner=`<div><svg class="activity" viewBox="0 0 112 112" fill="none" stroke="currentColor" stroke-width="11" aria-hidden="true"><circle cx="56" cy="56" r="50" opacity=".22"/><circle cx="56" cy="56" r="50" pathLength="100" stroke-dasharray="100" stroke-dashoffset="28" stroke-linecap="round" transform="rotate(-90 56 56)"/></svg><b>72 %</b></div>`;break
   case 'msg':tag='button';inner=`<span>Partant pour une balade ?</span><small>14:35 ${I('check-check',16)}</small>`;break
   case 'crumb':inner=['Atelier','Projets','Verre'].map((l,i)=>`<button class="${i===2?'pick':''}">${l}</button>`).join(I('chevron-right',16));break
   case 'send':tag='button';inner=`${I('cloud-upload',25)}<span>Importer</span>`;break
   case 'calendar':inner=`<div class="row">${btn('chevron-left','Semaine précédente',18)}<b></b>${btn('chevron-right','Semaine suivante',18)}</div><div class="row">${[...'LMMJVSD'].map(v=>`<button><small>${v}</small><b></b></button>`).join('')}</div>`;break
-  case 'check':tag='label';inner=`<input type="checkbox" checked>Rester connecté`;break
-  case 'number':inner=`<label>Code de vérification<input inputmode="numeric" placeholder="····" maxlength="4" aria-label="Quatre chiffres" autocomplete="off"></label>`;break
+  case 'check':tag='label';inner=`<input type="checkbox" checked><span>Rester connecté</span>`;break
+  case 'number':inner=`<label><span>Code de vérification</span><input inputmode="numeric" placeholder="····" maxlength="4" aria-label="Quatre chiffres" autocomplete="off"></label>`;break
   case 'alert':inner=`<b>Quitter la session ?</b><div class="row"><button>Annuler</button><button>Quitter</button></div>`;break
   case 'hold':tag='button';inner=`${I('fingerprint',28)}<span>Maintenir</span>`;break
   case 'stat':tag='button';inner=`<div class="row"><b>Visites</b><small>7 jours</small>${I('trending-up',22)}</div><strong>12 480</strong><svg viewBox="0 0 216 55" width="216" height="55" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 50 Q26 16 42 36 T90 31 T135 15 T180 23 T215 4"/></svg>`;break
   case 'pages':inner=btn('chevron-left','Page précédente')+group(['1','2','3','4'],1)+btn('chevron-right','Page suivante');break
-  case 'timer':inner=`<b>05:00</b>${btn('play','Démarrer ou suspendre',23,true)}${btn('rotate-ccw','Recommencer')}`;break
+  case 'timer':inner=`<b><span>05</span>:<span>00</span></b>${btn('play','Démarrer ou suspendre',23,true)}${btn('rotate-ccw','Recommencer')}`;break
   case 'select':inner=`${I('globe')}<select aria-label="Langue"><option>Français</option><option>English</option><option>Español</option><option>Italiano</option></select>${I('chevron-down')}`;break
   case 'color':inner=['#3feaaf','#51adff','#c6a9ff','#fd89bd','#ffcd57'].map((c,i)=>`<button aria-label="${['Vert','Bleu','Violet','Rose','Jaune'][i]}" style="background:${c}">${i===2?I('check',20):''}</button>`).join('');break
   case 'fab':inner=btn('plus','Afficher ou masquer les outils',30)+btn('pen-line','Écrire')+btn('camera','Photo')+btn('image','Image');break
   case 'progress':inner=`<div class="row"><b>Collection.zip</b>${btn('play','Démarrer ou suspendre',17,true)}</div><progress value="54" max="100"></progress><small>54 %</small>`;break
   case 'ticket':tag='button';inner=`<div class="row"><strong>CDG</strong><i></i>${I('plane',21)}<i></i><strong>NRT</strong></div><div class="row">Paris <span>Tokyo</span></div><div class="row"><b>Siège 12A</b><small>Porte F24</small></div>`;break
-  case 'radio':inner=`${['Clair','Sombre'].map((t,j)=>`<label><input type="radio" name="theme${++seq>>1}" ${j?'':'checked'}>${t}</label>`).join('')}`;break
+  case 'radio':inner=`${['Clair','Sombre'].map((t,j)=>`<label><input type="radio" name="theme${++seq>>1}" ${j?'':'checked'}><span>${t}</span></label>`).join('')}`;break
   case 'filter':inner=group(['Photo','Vidéo','Audio']);break
   case 'calc':inner=`<output aria-live="polite">0</output><div class="row">${group(['−','+','×2','C'],-1)}</div>`;break
   case 'chat':inner=`<input type="text" aria-label="Message de démonstration" placeholder="Écrire un message…" autocomplete="off">${btn('arrow-up','Simuler un envoi')}`;break
   case 'badge':tag='button';inner=`<i></i><span>En ligne</span>`;break
   case 'folder':tag='button';inner=`${I('folder-open',38)}<b>Inspiration</b><small>24 fichiers</small>`;break
-  case 'record':tag='button';attributes='aria-label="Simuler un enregistrement"';inner=I('mic',32);break
+  case 'record':tag='button';attributes='aria-label="Simuler un enregistrement" aria-pressed="false"';inner=I('mic',32)+'<em class="recordLevels" aria-hidden="true">'+Array.from({length:24},(_,j)=>`<i style="rotate:${j*15}deg;--peak:${1.4+(j*13%9)/6};--phase:-${j*107%610}ms"></i>`).join('')+'</em>';break
   case 'bright':inner=`${I('sun-dim',28)}<input type="range" value="70" aria-label="Luminosité" style="--pct:70%">${I('sun',24)}`;break
   case 'pin':tag='button';attributes='aria-pressed="false"';inner=`<i>${I('map-pin',22)}</i><div><b>Les Quais</b><span>320 m · 4 min à pied</span></div>${I('navigation',18,true)}`;break
  }
@@ -149,6 +149,7 @@ function actions(root,key,n){
   }
   all.forEach((b,j)=>{b.classList.toggle('pick',j===i);b.setAttribute('aria-pressed',j===i)})}
  if(key==='fab')all[0].setAttribute('aria-expanded','false')
+ if(key==='music')$('.art',n).insertAdjacentHTML('beforeend','<em class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></em>')
  if(key==='music')field.insertAdjacentHTML('beforebegin','<div class="tracktime"><small>0:44</small><small>2:00</small></div>')
  const updateRange=()=>{
   if(key==='music')$('.tracktime small',n).textContent=Math.floor(field.value/60)+':'+String(field.value%60).padStart(2,'0')
@@ -170,23 +171,37 @@ function actions(root,key,n){
  if(['nav','filter','tabs','pages','quick','calendar','crumb','color','score','profile','dock'].includes(key)){
   all.forEach((b,j)=>{if(key!=='calendar'||j>=2)b.setAttribute('aria-pressed',key==='color'?j===2:key==='score'?j===3:b.classList.contains('pick'))})
  }
+ let clock
  if(key==='clock'){
-  const clock=()=>{
+  clock=()=>{
    const date=new Date()
-   $('time',n).textContent=date.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})
-   $('small',n).textContent=date.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})
+   const stamp=date.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',...(val?{second:'2-digit'}:{})})
+   const time=$('time',n)
+   if(time.textContent!==stamp){
+    if(val){
+     let last=$('span',time)
+     if(!last||time.firstChild.textContent!==stamp.slice(0,-2)){
+      last=document.createElement('span');last.style.display='inline-block'
+      time.replaceChildren(stamp.slice(0,-2),last)
+     }
+     last.textContent=stamp.slice(-2)
+     if(root.onScreen)enter(last,-4)
+    }else time.textContent=stamp
+   }
+   const label=date.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})
+   if($('small',n).textContent!==label)$('small',n).textContent=label
   }
-  clock();timer=setInterval(clock,30000)
+  clock();timer=setInterval(clock,1000)
  }
- if(key==='number')field.oninput=()=>{field.value=field.value.replace(/\D/g,'');n.classList.toggle('complete',field.value.length===4)}
+ if(key==='number')field.oninput=()=>{field.value=field.value.replace(/\D/g,'');n.classList.toggle('complete',field.value.length===4);$('label span',n).textContent=field.value.length===4?'Code complet':'Code de vérification'}
  if(['mail','chat','find'].includes(key))field.onkeydown=e=>{
   if(e.key==='Enter'){e.preventDefault();if(key==='find')field.blur();else all[0].click()}
  }
  if(key==='hold'){
   let start=()=>{
-   if(n.classList.contains('holding'))return
+   if(n.classList.contains('holding')||txt.textContent==='Validé')return
    n.classList.add('holding')
-   later(()=>{n.classList.remove('holding');txt.textContent='Validé';later(()=>txt.textContent='Maintenir')},950)
+   later(()=>{n.classList.remove('holding');txt.textContent='Validé';change(n,'check',28);enter(txt);later(()=>{txt.textContent='Maintenir';change(n,'fingerprint',28)})},950)
   }
   const end=()=>{if(n.classList.contains('holding')){clearTimeout(timeout);n.classList.remove('holding')}}
   n.onpointerdown=e=>{if(e.button===0)start()};n.onpointerleave=n.onpointerup=n.onpointercancel=n.onblur=end
@@ -212,17 +227,29 @@ function actions(root,key,n){
  }
  const toggle=(b,fun,ms=1000)=>{
   clearInterval(timer);running=!running
+  n.classList.toggle('running',running)
   change(b,running?'pause':'play',key==='progress'?17:24,true)
   b.setAttribute('aria-label',running?'Pause':'Lecture');b.title=running?'Pause':'Lecture'
   if(running)timer=setInterval(fun,ms)
  }
  const apply=e=>{
   const b=e.target.closest('button'),i=all.indexOf(b)
-  if(key==='add'||key==='send'){
-   txt.textContent=key==='add'?'Ajouté':'Importé'
+  if(key==='add'){
+   txt.textContent='Ajouté'
    change(n,'check',25)
-   later(()=>{txt.textContent=key==='add'?'Ajouter':'Importer';change(n,key==='add'?'plus':'cloud-upload',25)})
+   later(()=>{txt.textContent='Ajouter';change(n,'plus',25);enter(txt,2)})
   }
+  if(key==='send'){
+   n.classList.add('uploading')
+   n.setAttribute('aria-busy','true')
+   txt.textContent='Import…'
+   later(()=>{
+    n.classList.remove('uploading');n.setAttribute('aria-busy','false')
+    txt.textContent='Importé';change(n,'check',25);enter(txt)
+    later(()=>{txt.textContent='Importer';change(n,'cloud-upload',25);enter(txt,2)},1150)
+   },650)
+  }
+  if(key==='clock'){val^=1;n.setAttribute('aria-pressed',!!val);n.title=val?'Masquer les secondes':'Afficher les secondes';clock()}
   if(key==='switch')n.setAttribute('aria-checked',n.getAttribute('aria-checked')!=='true')
   if(key==='weather'){
    val^=1;$('strong',n).textContent=val?'64°':'18°';$('small',n).textContent=val?'70° / 54°':'21° / 12°'
@@ -231,20 +258,20 @@ function actions(root,key,n){
   if(key==='bank'){
    val^=1;n.setAttribute('aria-pressed',!!val);n.setAttribute('aria-label',val?'Masquer le numéro fictif':'Afficher le numéro fictif')
    $$('.digits span',n).slice(0,3).forEach((el,j)=>{el.textContent=val?['1234','0000','0000'][j]:'••••'
-    if(!reduce.matches)el.animate([{opacity:.15},{opacity:1}],{duration:200+j*45})})
+    })
   }
   if(key==='star'){val^=1;n.setAttribute('aria-pressed',!!val);n.setAttribute('aria-label',val?'Retirer des favoris de la démo':'Ajouter aux favoris de la démo');if(val)chime()}
   if(key==='info')txt.textContent=(val^=1)?'Glisse le verre en vue large':'Une astuce ?'
   if(key==='meter'){
-   const v=(parseInt(bold.textContent)+10)%101
+   const previous=parseInt(bold.textContent),v=previous>=100?0:Math.min(100,previous+10)
    bold.textContent=v+' %';$('.activity circle:last-child',n).setAttribute('stroke-dashoffset',100-v)
   }
-  if(key==='msg'){txt.textContent=(val^=1)?'Avec plaisir !':'Partant pour une balade ?';$('small',n).firstChild.textContent=val?'14:36 ':'14:35 '}
+  if(key==='msg'){n.dataset.reply=val?'no':'yes';txt.textContent=(val^=1)?'Avec plaisir !':'Partant pour une balade ?';$('small',n).firstChild.textContent=val?'14:36 ':'14:35 '}
   if(key==='stat'){$('strong',n).textContent=(val^=1)?'8 215':'12 480';$('small',n).textContent=val?'Hier':'7 jours';$('path:last-of-type',n.lastElementChild).setAttribute('transform',val?'translate(216,0) scale(-1,1)':'')}
   if(key==='ticket'){val^=1;bold.textContent=val?'Vol GL 128':'Siège 12A';$('small',n).textContent=val?'Départ 12 h 40':'Porte F24'}
   if(key==='badge'){n.setAttribute('aria-pressed',!val);txt.textContent=(val^=1)?'Absent':'En ligne';$('i',n).style.background=val?'#ffc455':''}
   if(key==='folder'){val^=1;change(n,val?'folder-closed':'folder-open',38);$('small',n).textContent=val?'3 sous-dossiers':'24 fichiers'}
-  if(key==='record'){val^=1;n.setAttribute('aria-pressed',!!val);change(n,val?'square':'mic',val?24:32,!!val);tip(val?'Simulation · micro désactivé':'Arrêt')}
+  if(key==='record'){val^=1;n.setAttribute('aria-pressed',!!val);n.setAttribute('aria-label',val?'Arrêter la simulation':'Simuler un enregistrement');change(n,val?'square':'mic',val?24:32,!!val);tip(val?'Simulation · micro désactivé':'Arrêt')}
   if(key==='pin'){val^=1;n.setAttribute('aria-pressed',!!val);txt.textContent=val?'À vélo · 1 min':'320 m · 4 min à pied';change(n,val?'bike':'map-pin',22)}
   if(i<0)return
   if(['nav','tabs','crumb'].includes(key)){
@@ -268,7 +295,7 @@ function actions(root,key,n){
    if(!field.value.trim()||!field.checkValidity())tip(key==='mail'?'Adresse invalide':'Écris un message')
    else{tip('Démo · aucun envoi');field.value=''}
   }
-  if(key==='notif'){val^=1;$('small',n).textContent=val?'Message masqué':'On se retrouve à 18 h ?';change(b,val?'eye':'x',18);b.title=val?'Afficher le message':'Masquer le message';b.setAttribute('aria-label',b.title)}
+  if(key==='notif'){val^=1;n.dataset.concealed=val?'yes':'no';$('small',n).textContent=val?'Message masqué':'On se retrouve à 18 h ?';change(b,val?'eye':'x',18);b.title=val?'Afficher le message':'Masquer le message';b.setAttribute('aria-label',b.title)}
   if(key==='menu'){point(i);tip('Démo · '+b.textContent)}
   if(key==='alert'){bold.textContent=i?'Session fermée':'Session conservée';later(()=>bold.textContent='Quitter la session ?')}
   if(key==='pages'){
@@ -296,17 +323,24 @@ function actions(root,key,n){
    }
   }
   if(key==='fab'){
-   const expanded=n.classList.toggle('expanded')
+   const expanded=all[0].getAttribute('aria-expanded')!=='true'
    all[0].setAttribute('aria-expanded',expanded)
-   if(i){all[0].focus({preventScroll:true});tip(b.title)}
+   if(i>0){all[0].focus({preventScroll:true});tip(b.title)}
+   all.slice(1).forEach(item=>item.disabled=!expanded)
+   if(expanded||reduce.matches)n.classList.toggle('expanded',expanded)
   }
   if(key==='progress'){
    const prog=$('progress',n)
    if(prog.value===100)prog.value=0
-   toggle(b,()=>{prog.value++;$('small',n).textContent=prog.value+' %';if(prog.value===100)toggle(b)},100)
+   toggle(b,()=>{prog.value++;$('small',n).textContent=prog.value+' %';if(prog.value===100){toggle(b);change(b,'check',19);enter(bold);b.title='Relancer';b.setAttribute('aria-label',b.title)}},100)
   }
   if(key==='timer'){
-   const display=()=>bold.textContent=[Math.floor(val/60),val%60].map(x=>String(x).padStart(2,'0')).join(':')
+   const display=()=>$$('span',bold).forEach((el,j)=>{
+    const digits=String(j?val%60:Math.floor(val/60)).padStart(2,'0')
+    if(el.textContent===digits)return
+    el.textContent=digits
+    if(root.onScreen)enter(el,running?-7:7)
+   })
    if(val===0||i===1)val=300
    if(i===1){if(running)toggle(all[0]);display()}
    else toggle(b,()=>{val--;display();if(!val)toggle(b)})
@@ -316,16 +350,21 @@ function actions(root,key,n){
    $('output',n).textContent=val
   }
  }
+ const motion=gestures(key,n,all,field)
  const feedback={
    add:'span',send:'span',notif:'small',weather:'strong,small',pin:'span',info:'span',profile:'button',
-   counter:'b',badge:'span',ticket:'b,small',folder:'small',stat:'strong,small',msg:'span,small',
-   alert:'b',calc:'output',music:'.song b,.song small,.art',calendar:'b',timer:'b'
+   badge:'span',ticket:'b,small',folder:'small',stat:'strong,small',msg:'span,small',
+   alert:'b',calendar:'.row:first-child b'
  }
  n.onclick=e=>{
   const selector=feedback[key]
   const labels=selector&&!reduce.matches?$$(selector,n):[]
   const before=labels.map(el=>el.textContent+el.style.backgroundImage)
+  if(key==='send'&&n.classList.contains('uploading'))return
+  const source=e.target.closest('button')
+  const valid=(key==='chat'||key==='mail')&&field.value.trim()&&field.checkValidity()
   apply(e)
+  motion(source,valid)
   labels.forEach((el,j)=>{
    if(before[j]!==el.textContent+el.style.backgroundImage)enter(el,key==='counter'&&e.target.closest('button')===all[0]?-6:5,Math.min(j*24,140))
   })

@@ -291,7 +291,9 @@ window.addEventListener('scroll',()=>{
 },{passive:true})
 const watch=new IntersectionObserver(es=>{
  for(const {target:r,isIntersecting:on} of es)if(r.q&&!on){
-  r.onScreen=false;visibleStages.delete(r)
+  r.onScreen=false
+  if(r.q.n.matches('.d-record,.d-music'))r.q.n.classList.add('offstage')
+  visibleStages.delete(r)
   if(scrolling)sleeping.add(r)
   else freeLens(r)
  }
@@ -302,7 +304,9 @@ const watch=new IntersectionObserver(es=>{
    n.classList.toggle('black',((c>>16)*.21+(c>>8&255)*.72+(c&255)*.07)*f[4]/100>118||f[0]==='milk'&&f[4]>=35)
    r.q.needsTint=false
   }
-  r.onScreen=true;visibleStages.add(r);sleeping.delete(r);queuePaint(r)
+  r.onScreen=true
+  if(r.q.n.matches('.d-record,.d-music'))r.q.n.classList.remove('offstage')
+  visibleStages.add(r);sleeping.delete(r);queuePaint(r)
  }
  for(const r of visibleStages)if(!r.q.lens&&idle.length)queuePaint(r)
 },{rootMargin:'25px'})
