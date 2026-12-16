@@ -1,5 +1,5 @@
-:root{color-scheme:dark;--bg:#0c0c0f;--fg:#f7f7fa;--muted:#a0a0aa;--line:#28282e;--hover:#212127;--sheet:#19191f;--well:#16161a;--pick:#2c2c32;--tag:#f8f8fb;--black:#151519;--brand:#a7bfff;--corner:19px;--gutter:clamp(24px,5.25vw,114px);--gap:clamp(18px,1.55vw,28px)}
-:root.light{color-scheme:light;--bg:#f7f7f9;--fg:#14141a;--muted:#64646d;--line:#dddde3;--hover:#ececf2;--well:#f0f0f3;--sheet:#fff;--pick:#fff;--tag:#18181c;--black:#fff;--brand:#334aa2}
+:root{color-scheme:dark;--bg:#000;--fg:#f7f7fa;--muted:#a0a0aa;--line:#28282e;--hover:#212127;--sheet:#19191f;--well:#16161a;--pick:#2c2c32;--tag:#f8f8fb;--black:#151519;--brand:#a7bfff;--corner:19px;--gutter:clamp(24px,5.25vw,114px);--gap:clamp(18px,1.55vw,28px)}
+:root.light{color-scheme:light;--bg:#fff;--fg:#14141a;--muted:#64646d;--line:#dddde3;--hover:#ececf2;--well:#f0f0f3;--sheet:#fff;--pick:#fff;--tag:#18181c;--black:#fff;--brand:#334aa2}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;letter-spacing:-.28px;font-size:14px;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
@@ -226,12 +226,20 @@ html:not(.software) .card .gl:not(.painted) .art{box-shadow:none}
 .card .gl.d-switch:not(.painted)[aria-checked=true] i{transform:translateX(48px)}
 .card .gl.d-bank i{background:#f8da8e}
 .card .gl.d-notif i{background-color:#2bce55;background-image:none}
-.card .gl.cached.painted{box-shadow:none!important;text-shadow:none!important}
+.card .gl.cached.painted{box-shadow:none!important;text-shadow:0 1px 3px #01062570!important}
+.card .gl.cached.painted.black{text-shadow:0 1px 2px #ffffff50!important}
 .card .gl.cached.painted::after{mask:none;background:none;border:1px solid #fff8}
 .card .gl.cached.painted:not(.d-switch)::before{background:none;box-shadow:none}
-.card .gl.cached.painted :where(i,b,small,button,span,div,label,input){text-shadow:none!important}
+.card .gl.cached.painted :where(i,b,small,button,span,div,label,input){text-shadow:inherit}
 .card .gl.cached.painted button:not(.pick){box-shadow:none}
 .card .gl.cached.painted .art{box-shadow:none}
 .card .gl.cached.painted :is(input[type=checkbox],input[type=radio]){outline:1px solid #fff9;box-shadow:none}
 .card .gl.d-hold.holding::after{border:3px solid white!important}
 .card .gl.cached:is(.d-meter,.d-badge){outline:1px solid #efcdff99;outline-offset:-1px}
+#soundCue{width:34px;height:34px}
+#soundCue[aria-pressed=false]{color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){
+ body,.chip,.icon,.love,.segment button,nav button{transition:color .21s,background-color .24s,border-color .24s}
+ .love svg,.save svg{transition:color .24s}
+ #settings:not([hidden]),#scenes:not([hidden]){animation:appear .24s cubic-bezier(.15,.77,.24,1)}
+}

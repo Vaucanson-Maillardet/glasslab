@@ -16,7 +16,13 @@ const heart=d=>{let v=saved(d),t=(v?'Retirer des favoris':'Ajouter aux favoris')
 function syncHearts(){
  $$('.card',grid).forEach((el,j)=>{
   const btn=$('.love',el)
-  if(btn.getAttribute('aria-pressed')!==String(saved(shown[j])))btn.outerHTML=heart(shown[j])
+  const v=saved(shown[j])
+  if(btn.getAttribute('aria-pressed')!==String(v)){
+   btn.setAttribute('aria-pressed',v)
+   btn.title=(v?'Retirer des favoris':'Ajouter aux favoris')+' · '+items[shown[j].i][1]+' · '+effects[shown[j].e][1]
+   btn.setAttribute('aria-label',btn.title)
+   $('svg',btn).setAttribute('fill',v?'currentColor':'none')
+  }
  })
  $('#qty').textContent=favs.length||''
  const b=$('.save',modal)
@@ -26,13 +32,29 @@ function syncHearts(){
   b.title=v?'Retirer des favoris':'Ajouter aux favoris';b.setAttribute('aria-label',b.title)
  }
 }
+const cueButton=$('#soundCue')
+function reflectSound(){
+ cueButton.innerHTML=I(cues?'volume-2':'volume-x',18)
+ cueButton.title=cues?'Couper le son des favoris':'Activer le son des favoris'
+ cueButton.setAttribute('aria-pressed',cues)
+}
+reflectSound()
+cueButton.onclick=()=>{
+ cues=!cues;if(!cues)bell?.pause();reflectSound()
+ try{localStorage.setItem('LiquidLab.chime',cues?'on':'off')}catch{}
+}
 function toggleFav(d){
  const had=saved(d)
+ if(!had)chime()
  if(had)favs=favs.filter(a=>id(a)!==id(d))
  else favs.unshift(structuredClone(d))
  try{localStorage.setItem('LiquidLab.favs11',JSON.stringify(favs))}catch{stored=false}
  if(page==='likes')render()
  syncHearts()
+ if(!had&&!reduce.matches){
+  const button=modal.open?$('.save',modal):$('.love',grid.children[shown.indexOf(d)]||grid)
+  if(button)$('svg',button).animate([{clipPath:'inset(100% 0 0 0)',opacity:.5},{clipPath:'inset(0% 0 0 0)',opacity:1}],{duration:300,easing:'ease-out'})
+ }
  if(!modal.open)note((had?'Retiré des favoris':'Ajouté aux favoris')+(!stored?' · pour cette session':''))
 }
 function theme(light){
@@ -54,6 +76,12 @@ function data(){
  })
 }
 function render(){
+ const switchPage=grid.children.length>0&&document.activeElement!==search
+ if(switchPage&&!reduce.matches){
+  const pane=page==='refs'?$('#references'):grid
+  pane._fade?.cancel()
+  pane._fade=pane.animate([{opacity:.42},{opacity:1}],{duration:225,easing:'ease-out'})
+ }
  updateBar()
  release(grid)
  const ref=page==='refs',like=page==='likes',byItem=mode==='item'||like
@@ -205,6 +233,11 @@ function redraw(){
  const container=$('.big',modal)
  release(container)
  const s=$('.stage',container)
+ if(s.childElementCount&&!reduce.matches){
+  s._fade?.cancel()
+  s._fade=s.animate([{opacity:.36},{opacity:1}],{duration:260,easing:'ease-out'})
+  enter($('#modalName'),3)
+ }
  s.classList.add('movable')
  s.removeAttribute('style')
  show(s,items[d.i][0],cfg(d),d.bg)

@@ -28,7 +28,7 @@ function variables(f){
   ripple:'repeating-linear-gradient(0deg,#ffffff36,transparent 4px,#17112c22 9px,#ffffff30 11px)',
   grid:'repeating-linear-gradient(90deg,#ffffff2a,transparent 4px,#0001 11px,#fff2 14px),repeating-linear-gradient(0deg,#ffffff2a,transparent 4px,#0001 11px,#fff2 14px)',
   gleam:'linear-gradient(117deg, transparent 37%,#fff1 42%,#fff7 48%,#fff1 49%,transparent 56%) var(--x,50%) 0 / 210% 100%'
- }[id]||'linear-gradient(110deg,#ffffff0a,transparent 37%,#ffffff03 80%)'
+ }[id]||'linear-gradient(transparent,transparent)'
  const dark=id==='milk'&&op>=35
  const ext=id==='neon'?'0 0 22px hsla(var(--h,270),100%,72%,.82),':id==='bevel'?'inset 0 0 0 5px #1111,inset 0 0 0 6px #fff8,':''
  const a=shine/100, rim=id==='hollow'?'.18':(.75*a).toFixed(2)
@@ -115,7 +115,7 @@ function freeLens(root){
   q.n.classList.remove('painted')
   if(!item.gl.isContextLost())idle.push(item)
   q.lens=null
-  q.state=[-.48,-.6,0,0];q.goal=[-.48,-.6,0,0];q.until=q.time=0;q.was=false;q.alpha=null
+  q.state=[-.48,-.6,0,0];q.goal=[-.48,-.6,0,0];q.until=q.time=0;q.was=false;q.alpha=null;q.optical=null
  }
 }
 function fetchLens(root){
@@ -214,6 +214,14 @@ function draw(root,t){
   if(u===1)q.fadeStart=null
   else animating=true
  }
+ if(!q.optical)q.optical=[f[3],f[5],f[6],f[8]]
+ const targets=[f[3],f[5],f[6],f[8]]
+ for(let j=0;j<4;j++){
+  const gap=targets[j]-q.optical[j]
+  if(reduce.matches||Math.abs(gap)<.04)q.optical[j]=targets[j]
+  else{q.optical[j]+=gap*(1-Math.exp(-Math.min(dt,.024)*31));animating=true}
+ }
+ const [blur,bend,shine,sat]=q.optical
  const [x,y,hover,press]=q.state
  const beam=(x+1)*50
  if(!q.lens&&(q.changed||animating||q.was)){
@@ -229,11 +237,11 @@ function draw(root,t){
  if(q.lens){
   const {gl,U}=q.lens
   gl.uniform2f(U.centre,(q.cx+q.x)/q.zoom,(q.cy+q.y)/q.zoom)
-  gl.uniform4f(U.optics,f[5],f[3],q.k,q.nh)
+  gl.uniform4f(U.optics,bend,blur,q.k,q.nh)
   const color=parseInt(f[7].slice(1),16)
   gl.uniform4f(U.tint,(color>>16)/255,(color>>8&255)/255,(color&255)/255,q.alpha)
-  gl.uniform1f(U.SATURATION,f[8]*.01)
-  gl.uniform1f(U.shine,f[6]*.01)
+  gl.uniform1f(U.SATURATION,sat*.01)
+  gl.uniform1f(U.shine,shine*.01)
   gl.uniform1i(U.finish,n.classList.contains("cached")?1:0)
   gl.uniform1i(U.effect,shaderIds.indexOf(f[0]))
   gl.uniform1f(U.darkText,q.ink)
@@ -357,15 +365,27 @@ function show(root,key,f,bg){
    $('span',handle).textContent=q.x||q.y?'Recentrer':'Déplacer le verre'
    queuePaint(root)
   }
-  handle.onclick=()=>place(0,0)
+  let returning=0
+  handle.onclick=()=>{
+   cancelAnimationFrame(returning)
+   if(reduce.matches||(!q.x&&!q.y))return place(0,0)
+   const {x,y}=q,origin=performance.now()
+   const tick=t=>{
+    if(root.q!==q)return
+    const u=limit((t-origin)/340,0,1),k=(1-u)**3
+    place(x*k,y*k)
+    if(u<1)returning=requestAnimationFrame(tick)
+   }
+   returning=requestAnimationFrame(tick)
+  }
   handle.onkeydown=e=>{
    const delta={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]}[e.key]
    if(!delta)return
-   e.preventDefault();e.stopPropagation();place(q.x+delta[0],q.y+delta[1])
+   e.preventDefault();e.stopPropagation();cancelAnimationFrame(returning);place(q.x+delta[0],q.y+delta[1])
   }
   let start
   root.onpointerdown=e=>{
-   lighting(e);q.goal[3]=reduce.matches?0:1;
+   cancelAnimationFrame(returning);lighting(e);q.until=0;q.pressed=performance.now();q.goal[3]=reduce.matches?0:1;
    if(e.button||!e.isPrimary||!q.zoom||e.target.closest('input,select,label,.d-hold'))return
    start={x:e.clientX,y:e.clientY,ox:q.x,oy:q.y,id:e.pointerId,dragged:false}
   }

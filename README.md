@@ -11,6 +11,8 @@
 Téléchargez **GlassLab-Liquid.html** et ouvrez-le dans votre navigateur. Vous pouvez aussi ouvrir `index.html` dans une copie du dépôt. La galerie fonctionne hors ligne. Les exemples sont en français.
 
 - Cliquez sur une commande pour l’essayer. Cliquez sur son titre pour la déplacer, régler sa matière et exporter son HTML ou copier son CSS.
+- Dans **Mot de passe**, cliquez sur l’œil. Dans **Bouton favori**, cliquez sur l’étoile pour tester le remplissage animé. Les cœurs enregistrent la combinaison dans les favoris de la galerie.
+- L’icône de haut-parleur à côté de **Verre clair** coupe le son des favoris. Le réglage est mémorisé localement et reste indépendant du lecteur audio. Les transitions respectent la préférence de réduction des animations.
 - Dans **Fonds**, choisissez **Mire** puis faites varier la réfraction. Comparez les matières dans l’onglet **Effets**.
 - La carte bancaire, le plan, les formulaires et les messages utilisent des données fictives. Le lecteur synthétise ses sons localement. Les favoris et les fonds importés restent dans le stockage du navigateur. Un export HTML contient le fond choisi.
 

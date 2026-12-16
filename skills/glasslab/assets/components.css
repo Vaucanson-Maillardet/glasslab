@@ -379,3 +379,38 @@
 .d-record[aria-pressed=true] svg,.d-star[aria-pressed=true] svg,.d-task input:checked:before,.d-color button svg{animation:lightIn .22s ease-out}
 @keyframes lightIn{from{opacity:.3}to{opacity:1}}
 }
+/* Le mouvement reste à l’intérieur des commandes. */
+.blink .upper,.blink circle,.blink .lashes{transform-origin:14px 14px;transform-box:view-box}
+.blink .upper{transform:scaleY(1)}
+.blink circle{transform:scale(.3,0);opacity:0}
+.d-pass [aria-pressed=true] .upper{transform:scaleY(-1.22)}
+.d-pass [aria-pressed=true] circle{transform:scale(1);opacity:1}
+.d-pass [aria-pressed=true] .lashes{transform:scaleY(.5);opacity:0}
+.starMark .gold{clip-path:inset(100% 0 0);color:#ffdc60}
+.gl.black .starMark .gold{color:#8f4200}
+.d-star[aria-pressed=true] .gold,[data-lit=true] .gold{clip-path:inset(0 0 0)}
+.d-star .twinkles{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 11%,white 1.5px,transparent 2.2px),radial-gradient(circle at 86% 32%,#ffea99 1.5px,transparent 2px),radial-gradient(circle at 78% 79%,white 1px,transparent 1.8px),radial-gradient(circle at 21% 79%,#ffe47a 1.5px,transparent 2.2px),radial-gradient(circle at 14% 32%,white 1.3px,transparent 2px)}
+.stage .gl.d-star[aria-pressed=true] svg{animation:none}
+.d-info{min-width:256px!important}
+.d-pass button svg{overflow:visible}
+@media(prefers-reduced-motion:no-preference){
+ .blink .upper{transition:transform .32s cubic-bezier(.27,.75,.19,1)}
+ .blink circle,.blink .lashes{transition:transform .2s ease-out,opacity .16s ease}
+ .d-pass [aria-pressed=true] circle{transition-delay:90ms}
+ .d-pass [aria-pressed=false] .lashes{transition-delay:130ms}
+ .starMark .gold{transition:clip-path 310ms cubic-bezier(.22,.74,.19,1) var(--delay,0ms)}
+ .d-star svg,.d-score button svg{transition:color .25s ease}
+ .d-star[aria-pressed=true] .twinkles{animation:lit .48s ease-out both}
+ @keyframes lit{0%,14%{opacity:0;transform:scale(.54)}45%{opacity:1}100%{opacity:0;transform:scale(1.09)}}
+ .stage .sample .d-nav button svg,.stage .sample .d-quick button svg,.stage .sample .d-dock button svg{transition:translate 230ms ease-out,opacity .22s ease-out,fill-opacity .28s}
+ .d-nav button svg{fill:currentColor;fill-opacity:0}
+ .d-nav button.pick svg{fill-opacity:1}
+ .gl.d-task label{transition:opacity .28s ease}
+ .gl input:is([type=checkbox],[type=radio]),.d-badge i{transition:background-color .27s ease,box-shadow .3s ease}
+ .gl input:checked::before{animation:lightIn .23s ease-out}
+ .stage .sample .gl button:active svg{translate:0 1px}
+ .stage .sample .d-switch{transition:background-color .32s}
+ .stage .sample .d-switch i{transition:transform .33s cubic-bezier(.33,.86,.24,1)}
+}
+
+.stage .localCue{position:absolute;top:18px;right:18px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid #fff4;background:#07152852}

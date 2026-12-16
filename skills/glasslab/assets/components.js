@@ -17,13 +17,13 @@ function component(key){
   case 'bank':tag='button';attributes='aria-label="Afficher le numéro fictif" aria-pressed="false"';inner=`<div class="row"><b>${I('layers',18)} Prisme</b>${I('nfc',23)}</div><div class="digits"><span>••••</span><span>••••</span><span>••••</span><span>0482</span></div><div class="row"><small>A. MARTIN</small><em class="duet"></em></div>`;break
   case 'dock':inner=pick([['phone','Appels'],['compass','Explorer'],['message-circle','Messages'],['camera','Photos']],-1);break
   case 'notif':inner=`<i>${svg('message-circle',22)}</i><div><b>Louise</b><small>On se retrouve à 18 h ?</small></div>${btn('x','Masquer le message',17)}`;break
-  case 'star':tag='button';attributes='aria-label="Ajouter aux favoris de la démo" aria-pressed="false"';inner=I('star',38);break
+  case 'star':tag='button';attributes='aria-label="Ajouter aux favoris de la démo" aria-pressed="false"';inner=starMark(39)+'<i class="twinkles" aria-hidden="true"></i>';break
   case 'tabs':inner=group(['Jour','Semaine','Mois'],1);break
   case 'clock':inner=`<time></time><small></small>`;break
   case 'menu':inner=[['copy','Dupliquer'],['folder-open','Déplacer'],['share','Partager']].map(([n,t])=>`<button>${I(n,17)}${t}</button>`).join('');break
-  case 'pass':inner=`${I('lock-keyhole')}<input aria-label="Exemple de mot de passe" type="password" value="Démonstration" readonly>${btn('eye','Afficher ou masquer')}`;break
+  case 'pass':inner=`${I('lock-keyhole')}<input aria-label="Exemple de mot de passe" type="password" value="Démonstration" readonly><button aria-label="Afficher le mot de passe" aria-pressed="false" title="Afficher le mot de passe"><svg class="blink" width="25" height="25" viewBox="0 0 28 28" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="lower" d="M3 14Q14 26 25 14"/><path class="upper" d="M3 14Q14 26 25 14"/><circle cx="14" cy="14" r="3.5" stroke="none" fill="currentColor"/><path class="lashes" d="M6 17l-2 2.5m6.8-.5-1 3.2m7.4-3.2 1 3.2M22 17l2 2.5"/></svg></button>`;break
   case 'profile':inner=`<i class="art" style='background-image:${previewPhoto(6)}'></i><div><b>Club Alpin</b><small>Annecy, France</small></div><button>Suivre</button>`;break
-  case 'score':inner=[1,2,3,4,5].map(j=>btn('star',j+' sur 5',25,j<4)).join('');break
+  case 'score':inner=[1,2,3,4,5].map(j=>`<button aria-label="${j} sur 5" data-lit="${j<=4}">${starMark(25)}</button>`).join('');break
   case 'info':tag='button';inner=`${I('lightbulb')}<span>Une astuce ?</span>`;break
   case 'quick':inner=pick([['wifi','Wi-Fi'],['bluetooth','Bluetooth'],['plane','Mode avion'],['moon','Mode nuit']],0);break
   case 'counter':inner=`${btn('minus','Diminuer')}<b>2</b>${btn('plus','Augmenter')}`;break
@@ -58,15 +58,70 @@ function component(key){
  }
  return `<${tag} class="gl d-${key}" ${attributes}>${inner}</${tag}>${outer}`
 }
-let seq=-1,ac
+function starMark(size){
+ const path=icons.star
+ return `<svg class="starMark" viewBox="0 0 24 24" width="${size}" height="${size}" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" aria-hidden="true"><g>${path}</g><g class="gold" fill="currentColor">${path}</g></svg>`
+}
+let seq=-1,ac,cues=true
+try{cues=localStorage.getItem('LiquidLab.chime')!=='off'}catch{}
+// A tiny PCM bell is prepared once. Playback never creates a Web Audio device.
+function makeBell(){
+ const rate=24000,count=9600
+ const wav=new ArrayBuffer(44+count*2),view=new DataView(wav)
+ const tag=(i,s)=>[...s].forEach((ch,j)=>view.setUint8(i+j,ch.charCodeAt(0)))
+ const u16=(i,v)=>view.setUint16(i,v,true),u32=(i,v)=>view.setUint32(i,v,true)
+ tag(0,'RIFF');u32(4,wav.byteLength-8);tag(8,'WAVEfmt ');u32(16,16)
+ u16(20,1);u16(22,1);u32(24,rate);u32(28,rate*2);u16(32,2);u16(34,16)
+ tag(36,'data');u32(40,count*2)
+ const tones=[[1046.5,.018,.058,.30],[1568,.058,.028,.33],[2093,.02,.008,.13]]
+ for(let j=0;j<count;j++){
+  let sample=0
+  for(const [hz,delay,peak,length] of tones){
+   const t=j/rate-delay
+   if(t>0&&t<length)sample+=peak*Math.sin(t*hz*2*Math.PI)*Math.min(1,t/.008)*Math.exp(-7*t/length)
+  }
+  view.setInt16(44+2*j,Math.round(32767*sample),true)
+ }
+ const player=new Audio()
+ player.preload='auto'
+ player.src=URL.createObjectURL(new Blob([wav],{type:'audio/wav'}))
+ return player
+}
+let bell
+function chime(){
+ if(!cues)return
+ try{
+  bell??=makeBell()
+  if(!bell.paused)bell.pause()
+  bell.currentTime=0
+  bell.play().catch(()=>{})
+ }catch{}
+}
+if(typeof thumbs!=='undefined'){
+ const prepare=()=>{if(cues)bell??=makeBell()}
+ if(window.requestIdleCallback)requestIdleCallback(prepare,{timeout:800})
+ else setTimeout(prepare,220)
+}
+function enter(el,dy=4,delay=0){
+ if(!el||reduce.matches)return
+ el._arrival?.cancel()
+ el._arrival=el.animate([{opacity:.12,transform:'translateY('+dy+'px)'},{opacity:1,transform:'translateY(0)'}],{duration:280,delay,fill:'backwards',easing:'cubic-bezier(.19,.74,.24,1)'})
+}
 function actions(root,key,n){
+ if(key==='star'&&typeof thumbs==='undefined'){
+  const audioBtn=document.createElement('button')
+  audioBtn.className='localCue'
+  const state=()=>{audioBtn.innerHTML=I(cues?'volume-2':'volume-x',18);audioBtn.setAttribute('aria-pressed',cues);audioBtn.setAttribute('aria-label','Son des favoris')}
+  audioBtn.onclick=()=>{cues=!cues;if(!cues)bell?.pause();state()}
+  state();root.append(audioBtn)
+ }
  const all=$$('button',n),field=$('input',n),txt=$('span',n),bold=$('b',n)
  let running=false,timer,timeout,sound,step=0,val=0
  const later=(fn,ms=1450)=>{clearTimeout(timeout);timeout=setTimeout(fn,ms)}
  root.cleanup=()=>{clearTimeout(timeout);clearInterval(timer);sound?.()}
  const change=(b,name,s=20,f=false)=>{
   const old=$('svg:not(.activity)',b)
-  if(old)old.outerHTML=I(name,s,f)
+  if(old){old.outerHTML=I(name,s,f);if(key!=='nav')enter($('svg',b),2)}
  }
  const tip=(t)=>{
   let a=$('.note',root)
@@ -161,7 +216,7 @@ function actions(root,key,n){
   b.setAttribute('aria-label',running?'Pause':'Lecture');b.title=running?'Pause':'Lecture'
   if(running)timer=setInterval(fun,ms)
  }
- n.onclick=e=>{
+ const apply=e=>{
   const b=e.target.closest('button'),i=all.indexOf(b)
   if(key==='add'||key==='send'){
    txt.textContent=key==='add'?'Ajouté':'Importé'
@@ -178,7 +233,7 @@ function actions(root,key,n){
    $$('.digits span',n).slice(0,3).forEach((el,j)=>{el.textContent=val?['1234','0000','0000'][j]:'••••'
     if(!reduce.matches)el.animate([{opacity:.15},{opacity:1}],{duration:200+j*45})})
   }
-  if(key==='star'){val^=1;change(n,'star',38,!!val);n.setAttribute('aria-pressed',!!val)}
+  if(key==='star'){val^=1;n.setAttribute('aria-pressed',!!val);n.setAttribute('aria-label',val?'Retirer des favoris de la démo':'Ajouter aux favoris de la démo');if(val)chime()}
   if(key==='info')txt.textContent=(val^=1)?'Glisse le verre en vue large':'Une astuce ?'
   if(key==='meter'){
    const v=(parseInt(bold.textContent)+10)%101
@@ -194,14 +249,20 @@ function actions(root,key,n){
   if(i<0)return
   if(['nav','tabs','crumb'].includes(key)){
    point(i)
-   if(key==='nav')all.forEach((el,j)=>change(el,symbols[j][0],23,j===i))
+
   }
   if(['quick','filter'].includes(key))b.setAttribute('aria-pressed',b.classList.toggle('pick'))
   if(key==='dock'){point(i);tip(b.title)}
   if(key==='find'){field.value=field.value?'':'Verre';field.oninput();field.focus()}
-  if(key==='pass'){val^=1;field.type=val?'text':'password';change(b,val?'eye-off':'eye')}
+  if(key==='pass'){val^=1;field.type=val?'text':'password';b.setAttribute('aria-pressed',!!val);b.title=val?'Masquer le mot de passe':'Afficher le mot de passe';b.setAttribute('aria-label',b.title);enter(field,0)}
   if(key==='profile'){b.textContent=(val^=1)?'Abonné':'Suivre';b.setAttribute('aria-pressed',!!val)}
-  if(key==='score')all.forEach((el,j)=>{change(el,'star',25,j<=i);el.setAttribute('aria-pressed',j===i)})
+  if(key==='score'){
+   const before=all.filter(el=>el.dataset.lit==='true').length
+   all.forEach((el,j)=>{
+    el.style.setProperty('--delay',Math.max(0,i>=before?j-before:before-j-1)*38+'ms')
+    el.dataset.lit=String(j<=i);el.setAttribute('aria-pressed',j===i)
+   })
+  }
   if(key==='counter'){const v=limit(+bold.textContent+(i===0?-1:1),0,99);bold.textContent=v;all[0].disabled=v===0;all[1].disabled=v===99}
   if(key==='mail'||key==='chat'){
    if(!field.value.trim()||!field.checkValidity())tip(key==='mail'?'Adresse invalide':'Écris un message')
@@ -234,7 +295,11 @@ function actions(root,key,n){
     calendar()
    }
   }
-  if(key==='fab'){all[0].setAttribute('aria-expanded',n.classList.toggle('expanded'));if(i)tip(b.title)}
+  if(key==='fab'){
+   const expanded=n.classList.toggle('expanded')
+   all[0].setAttribute('aria-expanded',expanded)
+   if(i){all[0].focus({preventScroll:true});tip(b.title)}
+  }
   if(key==='progress'){
    const prog=$('progress',n)
    if(prog.value===100)prog.value=0
@@ -249,6 +314,28 @@ function actions(root,key,n){
   if(key==='calc'){
    val=limit([val-1,val+1,val*2,0][i],-999999,999999)
    $('output',n).textContent=val
+  }
+ }
+ const feedback={
+   add:'span',send:'span',notif:'small',weather:'strong,small',pin:'span',info:'span',profile:'button',
+   counter:'b',badge:'span',ticket:'b,small',folder:'small',stat:'strong,small',msg:'span,small',
+   alert:'b',calc:'output',music:'.song b,.song small,.art',calendar:'b',timer:'b'
+ }
+ n.onclick=e=>{
+  const selector=feedback[key]
+  const labels=selector&&!reduce.matches?$$(selector,n):[]
+  const before=labels.map(el=>el.textContent+el.style.backgroundImage)
+  apply(e)
+  labels.forEach((el,j)=>{
+   if(before[j]!==el.textContent+el.style.backgroundImage)enter(el,key==='counter'&&e.target.closest('button')===all[0]?-6:5,Math.min(j*24,140))
+  })
+  if(key==='score'&&!reduce.matches){
+   const b=e.target.closest('button')
+   if(b)enter($('svg',b),-2)
+  }
+  if(key==='stat'&&!reduce.matches){
+   const path=$('path',n.lastElementChild),length=path.getTotalLength()
+   path.animate([{strokeDasharray:length,strokeDashoffset:length},{strokeDasharray:length,strokeDashoffset:0}],{duration:480,easing:'ease-out'})
   }
  }
 }

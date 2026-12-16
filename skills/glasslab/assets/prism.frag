@@ -67,25 +67,20 @@ void main(){
    c.b=mix(c.b,textureLod(scene,q-d,lod).b,.8);
  }
  vec3 L=vec3(.2126,.7152,.0722);
- c=clamp(mix(vec3(dot(c,L)),c,SATURATION),0.,1.);
- // Conserver la couleur du d?cor dans les demi-teintes.
- vec3 backdrop=c;
- float middle=4.*tint.a*(1.-tint.a);
- vec3 chroma=backdrop-dot(backdrop,L);
- c=clamp(mix(backdrop,tint.rgb,tint.a)+.19*middle*chroma,0.,1.);
- float body=smoothstep(.05,.70,1.-t);
- float lum=dot(c,L);
- float k=.395/(.395+max(0.,lum-.365));
- vec3 shade=mix(vec3(.045,.085,.19),textureLod(scene,q,5.).rgb,.42);
- vec3 low=mix(c,shade,.12+.065*smoothstep(.22,.6,lum))*mix(1.,k,.78);
- // Les reflets restent color?s quand les hautes lumi?res sont comprim?es.
- float veil=middle*smoothstep(.32,.68,lum);
- vec3 localHue=textureLod(scene,q,6.).rgb;
- vec3 hueOffset=localHue-dot(localHue,L);
- low=clamp(low+veil*(.32*hueOffset+.38*(tint.rgb-dot(tint.rgb,L))),0.,1.);
- vec3 pearl=clamp(vec3(.90,.947,1.)+chroma*.24,0.,1.);
- vec3 high=mix(c,pearl,clamp((.69-lum)*1.6,0.,.75));
- c=mix(c,mix(low,high,darkText),body);
+ // The uncoated centre transmits the background without any colour wash.
+ float coat=smoothstep(0.,.20,tint.a);
+ vec3 base=clamp(mix(vec3(dot(c,L)),c,mix(1.,SATURATION,coat)),0.,1.);
+ vec3 chroma=base-dot(base,L);
+ float neutral=1.-smoothstep(.06,.38,length(tint.rgb-dot(tint.rgb,L)));
+ float amount=mix(tint.a,tint.a*tint.a,neutral*.72*(1.-darkText));
+ vec3 dyed=clamp(mix(base,tint.rgb,amount)+chroma*.56*amount*(1.-amount),0.,1.);
+ // Preserve local hue instead of mixing light regions with a neutral shadow.
+ float lum=dot(dyed,L);
+ float body=smoothstep(.04,.64,1.-t);
+ vec3 low=dyed*(1.-.28*smoothstep(.40,.91,lum)*body*coat);
+ low=clamp(low+coat*body*(1.-amount)*.38*chroma,0.,1.);
+ vec3 high=mix(dyed,clamp(tint.rgb+.3*chroma,0.,1.),body*clamp((.69-lum)*1.6,0.,.78));
+ c=mix(low,high,darkText);
  vec2 angle=normalize(vec2(-.66,-.81)+touch.xy*vec2(1.34,.83)*touch.z+vec2(.001));
  float nd=dot(n,angle);
  float fresnel=pow(max(0.,abs(nd)),5.);
@@ -100,6 +95,7 @@ void main(){
   c+=g*(effect==14?.17:.067);
  }
  if(finish==1){
+   vec3 clean=c;
    float u=(p.x+.41*p.y)/size.x+.5;
    float v=(p.y-.17*p.x)/size.y+.5;
    vec3 rainbow=.5+.5*cos(vec3(0.,2.094,4.188)+u*9.+touch.x*hot*.72);
@@ -111,7 +107,7 @@ void main(){
    if(effect==12||effect==16)c+=.044*cos(p.x*.51);
    if(effect==13||effect==16)c+=.046*cos(p.y*.54);
    if(effect==28)c+=vec3(.62,.42,.95)*exp(-depth*.59);
-   c+=.063*exp(-depth*.7)+.022*(1.-smoothstep(.0,.57,v));
+   c=mix(clean,c,coat)+.063*exp(-depth*.7);
  }
  result=vec4(c,1.);
 }
