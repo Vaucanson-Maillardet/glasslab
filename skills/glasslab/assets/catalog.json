@@ -28,7 +28,11 @@
     "Pivoine",
     "Dunes",
     "Mire",
-    "Les Quais"
+    "Les Quais",
+    "Le lac",
+    "Constellation",
+    "Vinyle",
+    "Relief"
   ],
   "effects": [
     [
@@ -406,7 +410,7 @@
       "Barre de navigation",
       2,
       1,
-      1,
+      11,
       "dock tab bar menu onglets"
     ],
     [
@@ -414,7 +418,7 @@
       "Lecteur audio",
       6,
       2,
-      2,
+      13,
       "player musique son chanson"
     ],
     [
@@ -422,7 +426,7 @@
       "Interrupteur",
       3,
       27,
-      3,
+      12,
       "toggle switch on off bouton"
     ],
     [
@@ -454,7 +458,7 @@
       "Carte bancaire",
       4,
       18,
-      3,
+      14,
       "crédit paiement cb"
     ],
     [
@@ -478,7 +482,7 @@
       "Bouton favori",
       1,
       3,
-      5,
+      12,
       "étoile like favoris"
     ],
     [
@@ -494,7 +498,7 @@
       "Horloge",
       6,
       7,
-      2,
+      12,
       "heure date widget"
     ],
     [
@@ -638,7 +642,7 @@
       "Appui prolongé",
       1,
       24,
-      7,
+      14,
       "appuyer maintenir valider hold"
     ],
     [
@@ -702,7 +706,7 @@
       "Billet d’avion",
       4,
       2,
-      3,
+      11,
       "ticket carte vol"
     ],
     [

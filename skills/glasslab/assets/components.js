@@ -132,7 +132,7 @@ function actions(root,key,n){
   const count=()=>bold.textContent='Aujourd’hui  ·  '+$$('input:checked',n).length+'/3'
   n.onchange=count;count()
  }
- if(key==='find'){field.oninput=()=>{change(all[0],field.value?'x':'mic',20);all[0].title=field.value?'Effacer':'Simuler une dictée';all[0].setAttribute('aria-label',all[0].title)}}
+ if(key==='find'){let filled=false;field.oninput=()=>{if(filled===!!field.value)return;filled=!!field.value;change(all[0],field.value?'x':'mic',20);all[0].title=field.value?'Effacer':'Simuler une dictée';all[0].setAttribute('aria-label',all[0].title)}}
  let runner
  const point=i=>{
   if(['tabs','pages','crumb','calendar'].includes(key)&&all[i]){
@@ -362,6 +362,12 @@ function actions(root,key,n){
   const before=labels.map(el=>el.textContent+el.style.backgroundImage)
   if(key==='send'&&n.classList.contains('uploading'))return
   const source=e.target.closest('button')
+  if(!source&&all.length)return
+  if(!reduce.matches&&['add','meter','pin','record','color'].includes(key)){
+   const r=n.getBoundingClientRect()
+   root.q.wave={start:performance.now(),x:e.detail?2*(e.clientX-r.left)/r.width-1:0,y:e.detail?2*(e.clientY-r.top)/r.height-1:0}
+   queuePaint(root)
+  }
   const valid=(key==='chat'||key==='mail')&&field.value.trim()&&field.checkValidity()
   apply(e)
   motion(source,valid)
@@ -377,4 +383,5 @@ function actions(root,key,n){
    path.animate([{strokeDasharray:length,strokeDashoffset:length},{strokeDasharray:length,strokeDashoffset:0}],{duration:480,easing:'ease-out'})
   }
  }
+ scenery(root,key,n,all)
 }

@@ -6,6 +6,7 @@ uniform vec2 size,centre,field;
 uniform vec4 optics;
 uniform vec4 tint;
 uniform vec4 touch;
+uniform vec3 wave;
 uniform float radius;
 uniform float SATURATION;
 uniform float baseLod;
@@ -56,6 +57,14 @@ void main(){
  // Gros plan au centre, courbure renforc?e sur le biseau et sous la source lumineuse.
  vec2 bend=warp-n*rim*(.77+.47*hot+.14*press)-p*convex/32.;
  bend+=(m-p)*(.0038+.004*press)*hot;
+ float caustic=0.;
+ if(wave.z<1.){
+   vec2 offsetP=p-wave.xy*size*.5;
+   float dist=length(offsetP);
+   float band=(dist-wave.z*length(size)*.77)/10.;
+   caustic=exp(-band*band)*sin(3.14159*wave.z);
+   bend+=offsetP/max(1.,dist)*caustic*.22;
+ }
  vec2 q=uv(p+strength*bend);
  float blur=optics.y*(1.-smoothstep(.07,.72,t));
  vec3 c=sampleGlass(q,blur);
@@ -109,5 +118,5 @@ void main(){
    if(effect==28)c+=vec3(.62,.42,.95)*exp(-depth*.59);
    c=mix(clean,c,coat)+.063*exp(-depth*.7);
  }
- result=vec4(c,1.);
+ result=vec4(c+.19*caustic*vec3(.69,.94,1.),1.);
 }

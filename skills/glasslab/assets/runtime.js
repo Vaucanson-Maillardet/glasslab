@@ -1,4 +1,4 @@
-// Le moteur et les commandes de démonstration sont aussi inclus dans l’export individuel.
+// Le moteur et les commandes de dÃ©monstration sont aussi inclus dans lâ€™export individuel.
 const I=(n,s=20,f=false)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[n]||''}</svg>`
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)]
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
@@ -49,7 +49,7 @@ function optics(root,f){
 }
 
 function previewPhoto(i){return photo(typeof thumbs!=='undefined'&&thumbs[i]?i+10000:i)}
-// Le calcul des pixels reste sur le GPU. Les surfaces sont réutilisées au défilement.
+// Le calcul des pixels reste sur le GPU. Les surfaces sont rÃ©utilisÃ©es au dÃ©filement.
 const loaded=new Map(),idle=[],visibleStages=new Set(),tiles=new WeakMap()
 let count=0,gpu=true
 function loadImage(i){
@@ -88,7 +88,7 @@ function createLens(){
  }
  gl.useProgram(program)
  const U={}
- for(const name of 'size centre field optics tint touch radius baseLod darkText shine effect finish SATURATION'.split(' '))U[name]=gl.getUniformLocation(program,name)
+ for(const name of 'size centre field optics tint touch radius baseLod darkText shine effect finish SATURATION wave'.split(' '))U[name]=gl.getUniformLocation(program,name)
  const tex=gl.createTexture()
  gl.bindTexture(gl.TEXTURE_2D,tex)
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)
@@ -160,6 +160,13 @@ function measure(root,q){
  const w=box.width/z,h=box.height/z
  if(!w||!h)return false
  q.mx=Math.max(0,(W-box.width)/2-8);q.my=Math.max(0,(H-box.height)/2-8)
+ if(q.detail){
+  q.x=limit(q.x,-q.mx,q.mx);q.y=limit(q.y,-q.my,q.my)
+  q.sample.style.translate=q.x||q.y?(q.x/z)+'px '+(q.y/z)+'px':'none'
+  const handle=$('.drag',root)
+  handle.classList.toggle('flip',q.y>0)
+  $('span',handle).textContent=q.x||q.y?'Recentrer':'DÃ©placer le verre'
+ }
  if(q.lens){
   const {gl,U,canvas,texW,texH}=q.lens
   const factor=Math.max(W/texW,H/texH)
@@ -195,7 +202,7 @@ function draw(root,t){
   if(Math.abs(diff)<.004)q.state[i]=q.goal[i]
   else{q.state[i]+=diff*next;animating=true}
  }
- // La teinte et le contraste évoluent sur la même horloge que le reflet.
+ // La teinte et le contraste Ã©voluent sur la mÃªme horloge que le reflet.
  const alpha=f[4]*.01, targetInk=Number(n.classList.contains('black'))
  if(q.alpha==null||reduce.matches){
   q.alpha=alpha;q.ink=q.endInk=targetInk;q.fadeStart=null
@@ -233,6 +240,9 @@ function draw(root,t){
   n.style.setProperty('--sweep',hover*.26+press*.13)
   q.changed=false
  }
+ const phase=q.wave?limit((t-q.wave.start)/720,0,1):1
+ if(phase===1||reduce.matches)q.wave=null
+ else animating=true
  q.was=animating
  if(q.lens){
   const {gl,U}=q.lens
@@ -245,6 +255,7 @@ function draw(root,t){
   gl.uniform1i(U.finish,n.classList.contains("cached")?1:0)
   gl.uniform1i(U.effect,shaderIds.indexOf(f[0]))
   gl.uniform1f(U.darkText,q.ink)
+  gl.uniform3f(U.wave,q.wave?.x||0,q.wave?.y||0,q.wave?phase:1)
   gl.uniform4f(U.touch,x,y,hover,press)
   gl.drawArrays(gl.TRIANGLES,0,3)
   q.changed=false;n.classList.add('painted')
@@ -252,7 +263,7 @@ function draw(root,t){
  if(animating||q.until)queuePaint(root)
 }
 function dormant(q){
- return q&&!q.detail&&!q.lens&&!q.goal[2]&&!q.goal[3]&&q.n.matches('.cached:not(.custom)')&&hasScrolled&&!q.n.matches('.expanded')
+ return q&&!q.wave&&!q.detail&&!q.lens&&!q.goal[2]&&!q.goal[3]&&q.n.matches('.cached:not(.custom)')&&hasScrolled&&!q.n.matches('.expanded')
 }
 function queuePaint(root){
  const q=root.q
@@ -291,7 +302,7 @@ window.addEventListener('scroll',()=>{
 },{passive:true})
 const watch=new IntersectionObserver(es=>{
  for(const {target:r,isIntersecting:on} of es)if(r.q&&!on){
-  r.onScreen=false
+  r.onScreen=false;r.querySelector('.scenery')?.classList.add('sleep')
   if(r.q.n.matches('.d-record,.d-music'))r.q.n.classList.add('offstage')
   visibleStages.delete(r)
   if(scrolling)sleeping.add(r)
@@ -304,7 +315,8 @@ const watch=new IntersectionObserver(es=>{
    n.classList.toggle('black',((c>>16)*.21+(c>>8&255)*.72+(c&255)*.07)*f[4]/100>118||f[0]==='milk'&&f[4]>=35)
    r.q.needsTint=false
   }
-  r.onScreen=true
+  r.onScreen=true;r.querySelector('.scenery')?.classList.remove('sleep')
+  if(r.q.key==='clock')r.q.scene()
   if(r.q.n.matches('.d-record,.d-music'))r.q.n.classList.remove('offstage')
   visibleStages.add(r);sleeping.delete(r);queuePaint(r)
  }
@@ -335,6 +347,29 @@ function react(root,q){
  return {lighting,release}
 }
 
+function cachePreview(q,f,bg){
+ const {key,n,detail}=q
+ if(detail||typeof resting==='undefined'||!resting[key])return
+ const item=items.find(a=>a[0]===key)
+ const match=item[4]===bg&&f.join('|')===effects[item[3]].join('|')
+ n.classList.toggle('cached',match)
+ if(match)n.style.setProperty('--rest','url("'+resting[key]+'")')
+}
+function restyle(root,f,bg){
+ const q=root.q
+ root.fx=f;optics(root,f);queuePaint(root)
+ const imgKey=!q.detail&&typeof thumbs!=='undefined'&&thumbs[bg]?10000+bg:bg
+ q.imgKey=imgKey
+ if(root.bg===bg&&q.img)return
+ loadImage(imgKey).then(img=>{
+  if(root.q!==q||q.imgKey!==imgKey)return
+  freeLens(root)
+  cachePreview(q,root.fx,bg)
+  root.bg=bg;q.img=img;root.style.backgroundImage=photo(imgKey)
+  q.scene?.();q.resize=q.changed=true;queuePaint(root)
+ })
+}
+
 function show(root,key,f,bg){
  const detail=root.classList.contains('movable')
  root.bg=bg;root.fx=f
@@ -343,30 +378,24 @@ function show(root,key,f,bg){
  root.innerHTML=`<div class="sample">${component(key)}</div>`
  const n=$('.gl',root),sample=$('.sample',root)
  n.insertAdjacentHTML('afterbegin','<em class="spec" aria-hidden="true"></em>')
- const q=root.q={detail,n,sample,x:0,y:0,raf:0,resize:true,changed:true,state:[-.48,-.6,0,0],goal:[-.48,-.6,0,0]}
- if(!detail&&typeof resting!=='undefined'&&resting[key]){
-  const item=items.find(a=>a[0]===key)
-  if(item[4]===bg&&f.join('|')===effects[item[3]].join('|')){
-   n.classList.add('cached')
-   n.style.setProperty('--rest','url("'+resting[key]+'")')
-  }
- }
+ const q=root.q={key,imgKey,detail,n,sample,x:0,y:0,raf:0,resize:true,changed:true,state:[-.48,-.6,0,0],goal:[-.48,-.6,0,0]}
+ cachePreview(q,f,bg)
  if(key==='nav')n.insertAdjacentHTML('beforeend','<em class="keeper" aria-hidden="true"></em>')
  optics(root,f);actions(root,key,n)
  const {lighting,release}=react(root,q)
  if(detail){
   const handle=document.createElement('button')
   handle.className='drag'
-  handle.innerHTML=I('move',16)+'<span>Déplacer le verre</span>'
+  handle.innerHTML=I('move',16)+'<span>DÃ©placer le verre</span>'
   root.appendChild(handle)
-  handle.title='Glisse le verre ou utilise les flèches. Clique pour recentrer.'
+  handle.title='Glisse le verre ou utilise les flÃ¨ches. Clique pour recentrer.'
   const place=(x,y)=>{
    if(!q.zoom)return
    q.x=Math.round(limit(x,-q.mx,q.mx)*devicePixelRatio)/devicePixelRatio
    q.y=Math.round(limit(y,-q.my,q.my)*devicePixelRatio)/devicePixelRatio
    sample.style.translate=q.x||q.y?`${q.x/q.zoom}px ${q.y/q.zoom}px`:'none'
    handle.classList.toggle('flip',q.y>0)
-   $('span',handle).textContent=q.x||q.y?'Recentrer':'Déplacer le verre'
+   $('span',handle).textContent=q.x||q.y?'Recentrer':'DÃ©placer le verre'
    queuePaint(root)
   }
   let returning=0
@@ -404,6 +433,6 @@ function show(root,key,f,bg){
   root.onpointerup=root.onpointercancel=()=>{release();root.classList.remove('dragging');start=null}
  }
  watch.observe(root);sizeWatch.observe(root);sizeWatch.observe(n)
- loadImage(imgKey).then(img=>{if(root.q!==q)return;q.img=img;queuePaint(root)})
+ loadImage(imgKey).then(img=>{if(root.q!==q||q.imgKey!==imgKey)return;q.img=img;queuePaint(root)})
 }
 

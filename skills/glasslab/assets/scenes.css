@@ -1,0 +1,41 @@
+.stage>.scenery{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.stage>.scenery[hidden]{display:none}
+.scenery svg{display:block}
+.scene-clock .secondHand{display:none}
+.scene-nav svg{position:absolute;top:calc(50% + max(0px, (100% - 62.5vw) * .18));transform:translateY(-50%)}
+.scene-nav .sailing{transform:translateX(170px)}
+.scene-star .constellation,.scene-ticket .flight,.rings ellipse,.scanLine{stroke-dasharray:1;stroke-dashoffset:1}
+.scene-star.lit .constellation,.scene-ticket.lit .flight,.scene-bank.lit .rings ellipse{stroke-dashoffset:0}
+.scene-star .spark,.scene-clock svg,.scene-music .spectrum{opacity:0}
+.scenery.lit .spark,.scene-clock.lit svg,.scene-music.lit .spectrum{opacity:1}
+.scene-switch .dawn{position:absolute;inset:0;background:linear-gradient(#2097ca,#ffb683 67%,#ffaa69);opacity:0}
+.scene-switch.lit .dawn{opacity:1}
+.scene-switch svg{position:relative}
+.scene-switch .orbit{transform:translate(65px,430px)}
+.scene-switch.lit .orbit{transform:translate(0,0)}
+.scene-weather.lit .birds{transform:translate(417px,-33px)}
+.scene-add{display:grid;place-items:center}
+.scene-add i{position:absolute;width:60%;aspect-ratio:1;border:1px solid #eaffff;border-radius:50%;opacity:0;box-shadow:inset 0 1px 5px #78f3ff88,0 1px 8px #fff3}
+.scene-bright .sunlight{position:absolute;inset:0;background:radial-gradient(circle at 32% 32%,#fff5b4 0%,#ffe4a480 14%,transparent 51%)}
+@media(prefers-reduced-motion:no-preference){
+ .scene-nav .sailing{transition:transform 1.15s cubic-bezier(.27,.65,.25,1)}
+ .scene-star .constellation,.scene-ticket .flight{transition:stroke-dashoffset .52s ease-in-out}
+ .scene-star .spark{transition:opacity .28s}
+ .scene-star.lit .spark{transition-delay:var(--at)}
+ .scene-clock svg,.scene-music .spectrum{transition:opacity .4s}
+ .scene-clock.lit .secondHand{display:block;offset-anchor:0 0;animation:hours 60s linear infinite}
+ @keyframes hours{to{offset-distance:100%}}
+ .scene-switch .dawn{transition:opacity .7s ease}
+ .scene-switch .orbit{transition:transform .82s cubic-bezier(.28,.78,.28,1)}
+ .scene-weather .birds{transition:transform 1.6s cubic-bezier(.25,.55,.3,1)}
+ .scene-music.lit rect{transform-box:fill-box;transform-origin:center;animation:spectrum .62s var(--delay) ease-in-out infinite alternate}
+ @keyframes spectrum{0%{transform:scaleY(.28)}34%{transform:scaleY(1.34)}70%{transform:scaleY(.74)}100%{transform:scaleY(1.77)}}
+ .scene-bank .rings ellipse{transition:stroke-dashoffset .65s ease var(--at)}
+ .stage:has(.holding) .scanLine{transition:stroke-dashoffset .95s linear;stroke-dashoffset:0}
+ .scenery.sleep *{animation-play-state:paused!important}
+ .scene-bright{transition:opacity .12s}
+}
+.stage.movable:has(.note) .drag{display:none}
+.stage.movable:has(.drag.flip) .note{top:12px;bottom:auto}
+.stage .note{z-index:4;max-width:95%;text-align:center}
+.stage .sample .d-record[aria-pressed=true] svg{color:#fff}

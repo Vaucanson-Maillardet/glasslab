@@ -1,6 +1,6 @@
 # GlassLab
 
-48 interactive controls · 30 glass materials · 11 backgrounds · one offline HTML file.
+48 interactive controls · 30 glass materials · 15 backgrounds · one offline HTML file.
 
 [Download the gallery](https://github.com/Vaucanson-Maillardet/glasslab/releases/latest/download/GlassLab-Liquid.html) · [Download the skill](https://github.com/Vaucanson-Maillardet/glasslab/releases/latest/download/glasslab.zip) · [Skill instructions](skills/glasslab/SKILL.md)
 
@@ -11,6 +11,7 @@
 Téléchargez **GlassLab-Liquid.html** et ouvrez-le dans votre navigateur. Vous pouvez aussi ouvrir `index.html` dans une copie du dépôt. La galerie fonctionne hors ligne. Les exemples sont en français.
 
 - Cliquez sur une commande pour l’essayer. Cliquez sur son titre pour la déplacer, régler sa matière et exporter son HTML ou copier son CSS.
+- Changez d’onglet pour faire traverser le lac au voilier, touchez l’étoile pour relier les points de la constellation ou basculez l’interrupteur pour voir le soleil se lever. Ces scènes accompagnent les fonds par défaut.
 - Cliquez sur l’horloge pour afficher les secondes. Maintenez l’empreinte pour voir le tracé progresser. Sur le billet, le vol change les détails affichés. Le menu déployable se ferme aussi avec Échap.
 - Dans **Mot de passe**, cliquez sur l’œil. Dans **Bouton favori**, cliquez sur l’étoile pour tester le remplissage animé. Les cœurs enregistrent la combinaison dans les favoris de la galerie.
 - L’icône de haut-parleur à côté de **Verre clair** coupe le son des favoris. Le réglage est mémorisé localement et reste indépendant du lecteur audio. Les transitions respectent la préférence de réduction des animations.

@@ -48,7 +48,7 @@ function toggleFav(d){
  if(!had)chime()
  if(had)favs=favs.filter(a=>id(a)!==id(d))
  else favs.unshift(structuredClone(d))
- try{localStorage.setItem('LiquidLab.favs11',JSON.stringify(favs))}catch{stored=false}
+ try{localStorage.setItem('LiquidLab.favs15',JSON.stringify(favs))}catch{stored=false}
  if(page==='likes')render()
  syncHearts()
  if(!had&&!reduce.matches){
@@ -83,7 +83,7 @@ function render(){
   pane._fade=pane.animate([{opacity:.42},{opacity:1}],{duration:225,easing:'ease-out'})
  }
  updateBar()
- release(grid)
+ const previous=shown
  const ref=page==='refs',like=page==='likes',byItem=mode==='item'||like
  const q=normalize(search.value)
  const options=byItem?groups:kinds
@@ -114,6 +114,15 @@ function render(){
  back.innerHTML=`<span class="stack">${(wall>=0?[wall]:[0,1,2]).map(i=>`<i class="swatch" style='background-image:${previewPhoto(i)}'></i>`).join('')}</span>Fonds${I('chevron-down',15)}`
  back.title='Choisir le fond';back.setAttribute('aria-label',back.title)
  $('#tune').title='Réglages';$('#tune').setAttribute('aria-label','Réglages')
+ if(page==='grid'&&shown.length&&shown.length===previous.length&&shown.every((d,i)=>d.i===previous[i].i&&d.e===previous[i].e&&grid.children[i]?.querySelector('.stage')?.q)){
+  shown.forEach((d,i)=>{
+   const stage=$('.stage',grid.children[i])
+   stage.q.n.classList.toggle('custom',Object.keys(mods).length>0)
+   restyle(stage,cfg(d),d.bg)
+  })
+  filterCards();syncHearts();return
+ }
+ release(grid)
  grid.innerHTML=shown.map((d,j)=>{
   const a=items[d.i],f=effects[d.e],title=byItem?a[1]:f[1],desc=byItem?f[1]:a[1]
   return `<article class="card" data-idx="${j}" aria-label="${title}, ${desc}">
@@ -188,8 +197,8 @@ async function addImage(file){
   canvas.width=im.width*s;canvas.height=im.height*s
   const ctx=canvas.getContext('2d')
   ctx.fillStyle='#141419';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height)
-  photos.push(canvas.toDataURL('image/webp',.9));scenes.push('Import '+(photos.length-11));wall=photos.length-1
-  try{localStorage.setItem('LiquidLab.custom',JSON.stringify(photos.slice(11)))}catch{stored=false;note('Image conservée pour cette session seulement')}
+  photos.push(canvas.toDataURL('image/webp',.9));scenes.push('Import '+(photos.length-15));wall=photos.length-1
+  try{localStorage.setItem('LiquidLab.custom',JSON.stringify(photos.slice(15)))}catch{stored=false;note('Image conservée pour cette session seulement')}
   closePops();render()
  }catch{note('Impossible de lire ce fichier image')}
 }
@@ -231,8 +240,10 @@ function redraw(){
  const label=items[d.i][1],material=effects[d.e]
  $('#modalName').textContent=label
  const container=$('.big',modal)
- release(container)
  const s=$('.stage',container)
+ if(s.q?.key===items[d.i][0])restyle(s,cfg(d),d.bg)
+ else{
+ release(container)
  if(s.childElementCount&&!reduce.matches){
   s._fade?.cancel()
   s._fade=s.animate([{opacity:.36},{opacity:1}],{duration:260,easing:'ease-out'})
@@ -241,6 +252,7 @@ function redraw(){
  s.classList.add('movable')
  s.removeAttribute('style')
  show(s,items[d.i][0],cfg(d),d.bg)
+ }
  $('.bgrow',container).innerHTML=sceneList(d.bg,true)+`<div class="comparisons"><button data-compare="effect">${I('blend',15)}Comparer les effets</button><button data-compare="item">${I('blocks',15)}Comparer les composants</button></div>`
  $$('.prev,.next',modal).forEach(b=>b.disabled=grid.querySelectorAll('.card:not([hidden])').length<2)
  inspector()
@@ -395,10 +407,12 @@ $('#up').onclick=()=>window.scrollTo({top:0,behavior:reduce.matches?'instant':'s
 $$('[data-i]').forEach(x=>x.outerHTML=I(x.dataset.i,20))
 try{
  const custom=JSON.parse(localStorage.getItem('LiquidLab.custom')||'[]')
- for(const pic of custom)if(/^data:image\/(webp|png);base64,[A-Za-z0-9+/=]+$/.test(pic)){photos.push(pic);scenes.push('Import '+(photos.length-11))}
+ for(const pic of custom)if(/^data:image\/(webp|png);base64,[A-Za-z0-9+/=]+$/.test(pic)){photos.push(pic);scenes.push('Import '+(photos.length-15))}
  const oldFavs=localStorage.getItem('LiquidLab.favs')
  const nextFavs=localStorage.getItem('LiquidLab.favs11')
- favs=JSON.parse(nextFavs||oldFavs||'[]').map(d=>!nextFavs&&d.bg>=10?{...d,bg:d.bg+1}:d).filter(d=>Number.isInteger(d.i)&&items[d.i]&&Number.isInteger(d.e)&&effects[d.e]&&Number.isInteger(d.bg)&&photos[d.bg]&&d.m&&Object.entries(d.m).every(([k,v])=>Number.isFinite(v)&&v>=0&&params.some(([j,,max])=>String(j)===k&&v<=max)))
+ const nowFavs=localStorage.getItem('LiquidLab.favs15')
+ const base=nextFavs?11:10
+ favs=JSON.parse(nowFavs||nextFavs||oldFavs||'[]').map(d=>!nowFavs&&d.bg>=base?{...d,bg:d.bg+15-base}:d).filter(d=>Number.isInteger(d.i)&&items[d.i]&&Number.isInteger(d.e)&&effects[d.e]&&Number.isInteger(d.bg)&&photos[d.bg]&&d.m&&Object.entries(d.m).every(([k,v])=>Number.isFinite(v)&&v>=0&&params.some(([j,,max])=>String(j)===k&&v<=max)))
  theme(localStorage.getItem('LiquidLab.theme')==='light')
 }catch{stored=false;favs=[]}
 const panel=$('#livePanel')
